@@ -10,7 +10,7 @@ The same scopes / Forwarder grants also power the **Automation REST** API (`/api
 
 ## Who this is for
 
-- Junior / mid developers wiring Cursor, Claude Code, DeepSeek, or OpenAI agents to Achylo
+- Developers wiring Cursor, Claude Code, DeepSeek, or OpenAI agents to Achylo
 - Backend services that call Achylo with an API key (no MCP host required)
 - Anyone already using [API Keys](/developers/api-keys) or [Payment Links](/developers/payment-links)
 
@@ -46,7 +46,7 @@ If you only want to **read** prices / orders / payment links, scopes on the agen
 export ACHYLO_API_KEY='achylo_your_key_here'
 ```
 
-> **Junior tip:** An unbound / legacy key can **read** but **cannot write**. For MCP writes, the key must be **bound** to an agent that has the write scopes.
+> **Note:** An unbound / legacy key can **read** but **cannot write**. For MCP writes, the key must be **bound** to an agent that has the write scopes.
 
 ### Step 2: Pick how you will connect
 
@@ -155,7 +155,7 @@ You do **not** need Cursor or Claude for this path. Your backend talks to Achylo
 **Mental model:**
 
 - MCP hosts speak the MCP protocol to `/mcp`.
-- Your server can call the **same capabilities** over REST with the same API key (simpler for juniors writing a bot).
+- Your server can call the **same capabilities** over REST with the same API key (useful when building a bot or backend without an MCP host).
 
 #### D1. Smoke-test the key with curl
 

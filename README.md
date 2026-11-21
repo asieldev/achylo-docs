@@ -54,7 +54,7 @@ Full documentation: [Payment Links](/developers/payment-links)
 
 ### 4. Payment Widgets ("Pay with Crypto" Button)
 * **No-code integration:** Copy and paste a simple HTML button into any website.
-* **For all levels:** From non-technical users to advanced developers.
+* **For everyone:** Drop-in HTML button or full JavaScript SDK when you need more control.
 * **JavaScript SDK:** Full control with events, theme customization, and dynamic amounts.
 * **Domain security:** Domain whitelist to protect your Widget ID.
 * **Ideal for:** Online stores, landing pages, donation buttons, and digital services.
