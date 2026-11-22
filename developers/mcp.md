@@ -2,7 +2,7 @@
 
 **Achylo MCP** is the remote Model Context Protocol server for Achylo. It exposes **read and write** tools that call the Achylo API. It does not hold CDP signing keys; P2P writes still need on-chain OperatorForwarder grants.
 
-> **Summary:** New here? Start at **[Connect step by step](#connect-step-by-step-start-here)** (Cursor, Claude Code, Claude Desktop, DeepSeek, or your own server with an API key). Endpoint: `https://api.achylo.com/mcp`. Auth: bound API key or OAuth. Writes need Forwarder grants; poll `get_operation` after async P2P tools.
+> **Summary:** New here? Start at **[Connect step by step](#connect-step-by-step-start-here)** (Cursor, Claude Code, Claude Desktop, DeepSeek, or your own server with an API key). Endpoint: `https://mcp.achylo.com/mcp`. Auth: bound API key or OAuth. Writes need Forwarder grants; poll `get_operation` after async P2P tools.
 
 The same scopes / Forwarder grants also power the **Automation REST** API (`/api/v1/automation`) if you call Achylo from your own backend instead of an MCP host.
 
@@ -21,7 +21,7 @@ The same scopes / Forwarder grants also power the **Automation REST** API (`/api
 Think of Achylo MCP as a **remote toolbox**. Your AI host (Cursor, Claude Code, DeepSeek Harness / DSH, …) does **not** run Achylo code on your laptop — it calls our public URL and must prove who you are with an **API key** (or OAuth).
 
 ```text
-You  →  Cursor / Claude / DSH / your server  →  https://api.achylo.com/mcp
+You  →  Cursor / Claude / DSH / your server  →  https://mcp.achylo.com/mcp
                                                (header: X-API-Key: achylo_…)
                                                → Achylo API → (optional) on-chain Forwarder
 ```
@@ -72,7 +72,7 @@ export ACHYLO_API_KEY='achylo_your_key_here'
 {
   "mcpServers": {
     "achylo": {
-      "url": "https://api.achylo.com/mcp",
+      "url": "https://mcp.achylo.com/mcp",
       "headers": {
         "X-API-Key": "${env:ACHYLO_API_KEY}"
       }
@@ -98,7 +98,7 @@ Claude Code needs an explicit `"type": "http"` for remote servers.
 **Option 1 — CLI (fastest):**
 
 ```bash
-claude mcp add --transport http achylo https://api.achylo.com/mcp \
+claude mcp add --transport http achylo https://mcp.achylo.com/mcp \
   --header "X-API-Key: ${ACHYLO_API_KEY}"
 ```
 
@@ -109,7 +109,7 @@ claude mcp add --transport http achylo https://api.achylo.com/mcp \
   "mcpServers": {
     "achylo": {
       "type": "http",
-      "url": "https://api.achylo.com/mcp",
+      "url": "https://mcp.achylo.com/mcp",
       "headers": {
         "X-API-Key": "${ACHYLO_API_KEY}"
       }
@@ -133,7 +133,7 @@ Ask Claude Code something like: *“Call Achylo `list_fiat_currencies`”*.
 Remote MCP is added as a **custom connector** (not by pasting a Cursor-style block into `claude_desktop_config.json` — that file is for **local** stdio servers).
 
 1. In Claude: **Customize → Connectors → Add custom connector** (wording may vary slightly).
-2. Remote MCP server URL: `https://api.achylo.com/mcp`
+2. Remote MCP server URL: `https://mcp.achylo.com/mcp`
 3. Auth: use the connector’s sign-in / headers options. If the UI allows a fixed request header, set:
 
 ```http
@@ -228,7 +228,7 @@ If you build an OpenAI (or any) agent that should “use Achylo”:
 
 1. Keep `ACHYLO_API_KEY` only on **your** server (never in the browser or in the model prompt).
 2. Expose your own tools/functions that wrap the curl/fetch calls above.
-3. Or point an MCP-capable runtime at `https://api.achylo.com/mcp` with `X-API-Key` the same way Cursor does.
+3. Or point an MCP-capable runtime at `https://mcp.achylo.com/mcp` with `X-API-Key` the same way Cursor does.
 
 The model should never see the raw key.
 
@@ -245,7 +245,7 @@ DeepSeek is the **model**. Achylo MCP is still the **toolbox**. You need both:
 You  →  Claude Code / DSH / your agent
            │
            ├─ model calls → https://api.deepseek.com  (DEEPSEEK_API_KEY)
-           └─ MCP / REST  → https://api.achylo.com/mcp  (ACHYLO_API_KEY)
+           └─ MCP / REST  → https://mcp.achylo.com/mcp  (ACHYLO_API_KEY)
 ```
 
 > DeepSeek’s Anthropic-compatible API **ignores** `mcp_servers` in the request body. The host (Claude Code, [DSH](https://github.com/deepseek-ai/deepseek-harness), your server) must connect to Achylo MCP — DeepSeek only reasons and asks for tool calls.
@@ -293,7 +293,7 @@ $env:CLAUDE_CODE_SUBAGENT_MODEL="deepseek-flash"
 ```bash
 export ACHYLO_API_KEY='achylo_your_key_here'
 
-claude mcp add --transport http achylo https://api.achylo.com/mcp \
+claude mcp add --transport http achylo https://mcp.achylo.com/mcp \
   --header "X-API-Key: ${ACHYLO_API_KEY}"
 
 claude mcp get achylo
@@ -306,7 +306,7 @@ Or project file `.mcp.json`:
   "mcpServers": {
     "achylo": {
       "type": "http",
-      "url": "https://api.achylo.com/mcp",
+      "url": "https://mcp.achylo.com/mcp",
       "headers": {
         "X-API-Key": "${ACHYLO_API_KEY}"
       }
@@ -346,7 +346,7 @@ export DEEPSEEK_API_KEY='sk-your_deepseek_key'
       config:
         serverName: achylo
         transport: streamable-http
-        url: https://api.achylo.com/mcp
+        url: https://mcp.achylo.com/mcp
         headers:
           X-API-Key: !!js process.env.ACHYLO_API_KEY
         failOnStartupError: false
@@ -464,7 +464,7 @@ curl -sS https://api.deepseek.com/chat/completions \
   -d '{"model":"deepseek-flash","messages":[{"role":"user","content":"ping"}],"max_tokens":16}'
 
 # Achylo MCP tools list
-curl -sS https://api.achylo.com/mcp \
+curl -sS https://mcp.achylo.com/mcp \
   -H "X-API-Key: $ACHYLO_API_KEY" \
   -H "Accept: application/json, text/event-stream" \
   -H "Content-Type: application/json" \
@@ -488,7 +488,7 @@ More DeepSeek host recipes: [Agent Integrations](https://api-docs.deepseek.com/q
 Streamable HTTP requires this `Accept` header (Cursor/Claude/DeepSeek hosts set it for you):
 
 ```bash
-curl -sS https://api.achylo.com/mcp \
+curl -sS https://mcp.achylo.com/mcp \
   -H "X-API-Key: $ACHYLO_API_KEY" \
   -H "Accept: application/json, text/event-stream" \
   -H "Content-Type: application/json" \
@@ -598,12 +598,13 @@ Off-chain scopes never grant on-chain power. Forwarder grants never expand MCP t
 
 | Environment | URL |
 | :--- | :--- |
-| Production | `https://api.achylo.com/mcp` |
+| Production (canonical) | `https://mcp.achylo.com/mcp` |
+| Production (alias) | `https://api.achylo.com/mcp` |
 | Local / compose | `http://127.0.0.1:8081/mcp` |
 
-Transport: **Streamable HTTP** (stateless).
+Transport: **Streamable HTTP** (stateless). Prefer **`https://mcp.achylo.com/mcp`** in new configs.
 
-> **Not a website:** opening `/mcp` in a browser will not show a docs page. Without an API key you should get **401**. If you see `{"error":"not_found"}`, public nginx is not proxying `/mcp` to the MCP service yet (ops: enable `location /mcp` → `:8081`).
+> **Not a website:** opening `/mcp` in a browser will not show a docs page. Without an API key you should get **401**. If you see `{"error":"not_found"}`, public nginx is not proxying `/mcp` to the MCP service yet (ops: enable `location /mcp` → `:8081` on `mcp.achylo.com`).
 
 ```http
 X-API-Key: achylo_your_key_here
@@ -622,13 +623,16 @@ Full connect recipes: [Connect step by step](#connect-step-by-step-start-here).
 
 ## OAuth 2.1 (MCP hosts)
 
-Prefer OAuth when the host should not store a long-lived API key (e.g. team laptops). Point the host at `https://api.achylo.com/mcp` with no static key and complete browser consent when prompted.
+Prefer OAuth when the host should not store a long-lived API key (e.g. team laptops). Point the host at `https://mcp.achylo.com/mcp` with no static key and complete browser consent when prompted.
+
+OAuth **issuer** (authorize / token / register) stays on **`https://api.achylo.com`**. The MCP **resource** is **`https://mcp.achylo.com/mcp`**.
 
 | Discovery | URL |
 | :--- | :--- |
 | Authorization Server metadata | `GET https://api.achylo.com/.well-known/oauth-authorization-server` |
-| Protected resource (MCP) | `GET https://api.achylo.com/.well-known/oauth-protected-resource` |
-| Also under MCP path | `GET https://api.achylo.com/mcp/.well-known/oauth-protected-resource` |
+| AS discovery via MCP host | `GET https://mcp.achylo.com/.well-known/oauth-authorization-server` (proxied to API) |
+| Protected resource (MCP) | `GET https://mcp.achylo.com/.well-known/oauth-protected-resource` |
+| Also under MCP path | `GET https://mcp.achylo.com/mcp/.well-known/oauth-protected-resource` |
 
 Flow:
 
@@ -652,7 +656,7 @@ Scopes on the grant are **request ∩ agent scopes**. Disabled agent / revoked g
 {
   "mcpServers": {
     "achylo": {
-      "url": "https://api.achylo.com/mcp"
+      "url": "https://mcp.achylo.com/mcp"
     }
   }
 }

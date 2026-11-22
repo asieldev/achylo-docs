@@ -118,7 +118,7 @@ Full documentation: [Price Oracle (On-Chain)](/developers/price-oracle)
 
 ### 8. Achylo MCP & P2P automation (Developers)
 
-**Summary:** Remote MCP server (`https://api.achylo.com/mcp`) and Automation REST (`/api/v1/automation`) for AI hosts and backends.
+**Summary:** Remote MCP server (`https://mcp.achylo.com/mcp`) and Automation REST (`/api/v1/automation`) for AI hosts and backends.
 
 **Details:**
 * **Dashboard setup:** create an API Agent + bound key, enable on-chain Forwarder actions (create / accept / confirm / cancel / dispute / **update** / **release** / **reclaim**).
