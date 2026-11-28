@@ -1,9 +1,7 @@
-﻿---
-"Privacy Policy"
-Updated: "November 14, 2025"
----
+﻿
 
 # Privacy Policy — Achylo Protocol
+### Updated: "June 23, 2026"
 
 This policy describes how Achylo Labs ("Achylo", "we") collects, uses, retains, and protects information obtained when users interact with the dApp, smart contracts, and complementary protocol services. By using the platform you accept these practices.
 
