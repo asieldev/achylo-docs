@@ -29,7 +29,7 @@ Every gas-sponsored transaction passes through two protection layers:
 
 ## Limits by Tier
 
-Base limits are configured server-side via environment variables (`TX_GUARD_BASE_DAILY` / `TX_GUARD_BASE_MONTHLY`). Tier multipliers are applied on top of the base.
+Base limits are configured by the protocol and multiplied by the user tier.
 
 | Tier | Multiplier | Daily Limit | Monthly Limit | Requirements |
 | :--- | :---: | :--- | :--- | :--- |

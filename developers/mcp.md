@@ -546,7 +546,7 @@ Missing scope → `403` `SCOPE_DENIED`. Amount-bearing writes also respect agent
 
 Same profile section, panel **On-chain Forwarder actions** (independent of off-chain scopes).
 
-These are the **OperatorForwarder → P2PEscrow** selectors the Settlement SA may execute on your behalf:
+These are the **OperatorForwarder → P2PEscrow** selectors the settlement bot may execute on your behalf:
 
 | UI action | Escrow function | Selector | Scope | Notes |
 |-----------|-----------------|----------|-------|-------|
@@ -600,11 +600,9 @@ Off-chain scopes never grant on-chain power. Forwarder grants never expand MCP t
 | :--- | :--- |
 | Production (canonical) | `https://mcp.achylo.com/mcp` |
 | Production (alias) | `https://api.achylo.com/mcp` |
-| Local / compose | `http://127.0.0.1:8081/mcp` |
-
 Transport: **Streamable HTTP** (stateless). Prefer **`https://mcp.achylo.com/mcp`** in new configs.
 
-> **Not a website:** opening `/mcp` in a browser will not show a docs page. Without an API key you should get **401**. If you see `{"error":"not_found"}`, public nginx is not proxying `/mcp` to the MCP service yet (ops: enable `location /mcp` → `:8081` on `mcp.achylo.com`).
+> **Not a website:** opening `/mcp` in a browser will not show a docs page. Without an API key you should get **401**. If you see `{"error":"not_found"}`, the MCP endpoint is not available yet — try again later or contact support.
 
 ```http
 X-API-Key: achylo_your_key_here
@@ -630,7 +628,7 @@ OAuth **issuer** (authorize / token / register) stays on **`https://api.achylo.c
 | Discovery | URL |
 | :--- | :--- |
 | Authorization Server metadata | `GET https://api.achylo.com/.well-known/oauth-authorization-server` |
-| AS discovery via MCP host | `GET https://mcp.achylo.com/.well-known/oauth-authorization-server` (proxied to API) |
+| AS discovery via MCP host | `GET https://mcp.achylo.com/.well-known/oauth-authorization-server` (served under the MCP host) |
 | Protected resource (MCP) | `GET https://mcp.achylo.com/.well-known/oauth-protected-resource` |
 | Also under MCP path | `GET https://mcp.achylo.com/mcp/.well-known/oauth-protected-resource` |
 
@@ -796,7 +794,7 @@ curl -sS -X POST "$BASE/oauth/revoke" \
 | Consent: no overlapping scopes | Agent missing the requested scopes |
 | MCP `401` with AT | Token expired (~15m) — refresh; or agent disabled |
 | Host never prompts OAuth | Config still has `X-API-Key`, or host lacks remote OAuth |
-| Cursor: `Transient error` / `auth=unknown` / empty `Connection failed` | OAuth discovery blocked or incomplete. Need **200** on `/.well-known/oauth-protected-resource` **and** `…/oauth-protected-resource/mcp`, plus `/oauth/register` → **201**. Fully quit Cursor after nginx/API deploy. Until green, use API key headers. |
+| Cursor: `Transient error` / `auth=unknown` / empty `Connection failed` | OAuth discovery blocked or incomplete. Need **200** on `/.well-known/oauth-protected-resource` **and** `…/oauth-protected-resource/mcp`, plus `/oauth/register` → **201**. Fully quit Cursor after the deployment is live. Until green, use API key headers. |
 
 **Cursor log pattern (OAuth infra down):**
 
@@ -812,7 +810,7 @@ Check:
 
 ```bash
 curl -sS -o /dev/null -w "%{http_code}\n" https://api.achylo.com/.well-known/oauth-authorization-server
-# Expect 200 — 403 means nginx `location ~ /\.` is denying well-known
+# Expect 200 — a 403 means the request was blocked before reaching the API
 
 curl -sS -o /dev/null -w "%{http_code}\n" -X POST https://api.achylo.com/oauth/register \
   -H "Content-Type: application/json" \
@@ -1009,7 +1007,6 @@ Statuses: `queued` → `pending` → `success` | `failed` | `unknown`. Same `Ide
 - Prefer agent-bound keys or OAuth grants with least privilege scopes.
 - Unique `Idempotency-Key` per logical write.
 - If a key leaks → revoke the key **and** **Revoke all** Forwarder actions in the dashboard.
-- Kill switch: `MCP_ENABLED=0`.
 
 ---
 

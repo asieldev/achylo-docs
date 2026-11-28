@@ -30,7 +30,7 @@ achylo_<64 hex characters>
 Example:
 
 ```
-achylo_a3f2c8b9d4e1f6a7c2b8d9e3f1a4c7b2a3f2c8b9d4e1f6a7c2b8d9e3f1a4c7b2
+achylo_9f2c…4b1e
 ```
 
 ## Limits

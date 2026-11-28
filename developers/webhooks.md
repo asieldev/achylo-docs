@@ -47,7 +47,7 @@ Generate one secret and reuse it for every payment link. Your webhook handler ve
 ```bash
 # Generate a secure secret (32 bytes = 64 hex chars)
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-# → a3f2c8b9d4e1f6a7c2b8d9e3f1a4c7b2a3f2c8b9d4e1f6a7c2b8d9e3f1a4c7b2
+# → 9f2c…4b1e (64 hex characters)
 ```
 
 ```python

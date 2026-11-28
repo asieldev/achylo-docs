@@ -300,7 +300,7 @@ Achylo unites secure escrow mechanics, transparent arbitration, and incentive-al
 
 ## Appendix A — Technical Specifications
 
-- **Smart contract addresses:** Parameterized via environment variables for P2P Escrow, APAY Token, Referral System, and Recovery Module.
+- **Smart contract addresses:** Configured per deployment and verifiable on-chain for P2P Escrow, APAY Token, Referral System, and Recovery Module.
 - **Supported networks:** Base Sepolia (testnet) and Base Mainnet (production).
 - **Stablecoin support:** Primary—USDT; secondary—USDC.
 

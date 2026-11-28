@@ -34,7 +34,7 @@ Log in to [achylo.com](https://achylo.com), open your **User Profile → Develop
 > The key is shown **only once**. Store it securely (e.g. environment variable).
 
 ```bash
-export ACHYLO_API_KEY="achylo_a3f2c8b9d4e1f6a7..."
+export ACHYLO_API_KEY="achylo_your_key_here"
 ```
 
 ---
