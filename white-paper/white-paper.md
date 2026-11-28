@@ -2,8 +2,8 @@
 
 # Achylo Protocol — Peer-to-Peer Escrow and Stablecoin Infrastructure
 
-### Version: "v1.0.0"
-### Updated: "November 14, 2025"
+### Version: v1.0.0
+### Updated: November 14, 2025
 
 ## Executive Summary
 

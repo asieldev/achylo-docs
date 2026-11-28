@@ -1,7 +1,7 @@
 
 
 # Achylo Protocol Terms of Use
-### Updated: "June 23, 2026"
+### Updated: June 23, 2026
 
 **Please read this document carefully.** Accessing or using Achylo Protocol implies full acceptance of these terms, which govern the relationship between Achylo Labs ("Achylo", "we") and each user of the platform ("you").
 
