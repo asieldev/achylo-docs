@@ -35,7 +35,7 @@ Achylo addresses these gaps by providing:
 
 ### 2.1 Core Components
 
-Achylo relies on four primary smart contracts working in concert.
+Achylo relies on three primary smart contracts working in concert.
 
 #### 2.1.1 P2P Escrow Contract
 
@@ -74,16 +74,6 @@ Incentivizes network growth and user acquisition:
 - Applies tier-based bonuses for active referrers.
 - Blocks circular or fraudulent referral loops.
 - Distributes rewards directly to wallet addresses.
-
-#### 2.1.4 Recovery Module Contract
-
-Provides account safety and optional recovery:
-
-- Guardian registration and management.
-- Email verification for recovery requests.
-- Timelock protections against instant takeovers.
-- Secure ownership transfers when needed.
-- Social recovery with community involvement.
 
 ## 3. Transaction Flow
 
@@ -300,7 +290,7 @@ Achylo unites secure escrow mechanics, transparent arbitration, and incentive-al
 
 ## Appendix A — Technical Specifications
 
-- **Smart contract addresses:** Configured per deployment and verifiable on-chain for P2P Escrow, APAY Token, Referral System, and Recovery Module.
+- **Smart contract addresses:** Configured per deployment and verifiable on-chain for P2P Escrow, APAY Token, and Referral System.
 - **Supported networks:** Base Sepolia (testnet) and Base Mainnet (production).
 - **Stablecoin support:** Primary—USDT; secondary—USDC.
 
