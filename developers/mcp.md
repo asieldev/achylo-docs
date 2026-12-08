@@ -634,7 +634,7 @@ OAuth **issuer** (authorize / token / register) stays on **`https://api.achylo.c
 
 Flow:
 
-1. **DCR** — `POST /oauth/register` with `redirect_uris` → `client_id` (public client)
+1. **DCR** — `POST /oauth/register` with `redirect_uris` → `client_id` (public client). DCR stays enabled by default for OAuth-capable MCP hosts; redirect URIs must be HTTPS or loopback HTTP (`localhost`/`127.0.0.1`).
 2. **Authorize** — `GET /oauth/authorize?…&code_challenge=…&code_challenge_method=S256` → Achylo **`/oauth/consent`**
 3. **Consent** — sign in (wallet JWT), pick an **API Agent**, approve overlapping scopes → `code`
 4. **Token** — `POST /oauth/token` → short-lived AT (~15m) + refresh token
