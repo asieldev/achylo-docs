@@ -1060,28 +1060,6 @@
     headings.forEach((h) => observer.observe(h));
   }
 
-  /* ---------- Sidebar deprecation badges ---------- */
-
-  function enhanceSidebarDeprecations() {
-    const links = document.querySelectorAll('.sidebar-nav a[href]');
-    links.forEach((a) => {
-      const href = (a.getAttribute('href') || '').replace(/\/+$/, '');
-      const isWidgetsV1 =
-        /(?:^|\/)developers\/payment-widgets(?:\.md)?$/i.test(href) ||
-        /(?:^|\/)developers\/payment-widgets\/?$/i.test(href);
-      if (!isWidgetsV1) return;
-      if (a.querySelector('.docs-nav-badge')) return;
-
-      const badge = document.createElement('span');
-      badge.className = 'docs-nav-badge docs-nav-badge--deprecated';
-      badge.textContent = 'Deprecated';
-      badge.title =
-        'Discontinued in future API versions. Use Payment Widgets V2 for new features.';
-      a.appendChild(document.createTextNode(' '));
-      a.appendChild(badge);
-    });
-  }
-
   /* ---------- Sidebar groups ---------- */
 
   function enhanceSidebarGroups() {
@@ -1320,7 +1298,6 @@
     buildToc(section);
     enhancePager(section);
     enhanceSidebarGroups();
-    enhanceSidebarDeprecations();
     scrollToDeepLink();
 
     // Close mobile nav on route change
