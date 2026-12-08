@@ -1,8 +1,6 @@
 # Payment Widgets v2
 
-> **Note:** Payment Widgets V1 is deprecated and will be discontinued in future API versions. V2 is the supported path going forward and receives new features.
-
-Add a **"Pay with Crypto"** button to any website with the new server-driven architecture. More secure, flexible, and independent from V1 configuration.
+Add a **"Pay with Crypto"** button to any website with the new server-driven architecture. More secure, flexible, and fully server-driven.
 
 ## Base URL (API)
 
@@ -47,7 +45,7 @@ Inside that tab you can manage **Products** and **Widgets** (V2), including embe
 
 **Typical dashboard flow:** create or reuse a **Product** → **New Widget** → select that product → optional origins → generate. One product can power many widgets.
 
-> **Note:** **User Profile → Payment Widgets** may still show legacy V1 shortcuts. For products and V2 widgets, use **Payment Links → Widgets** only. API Keys stay under **User Profile → Developer API Keys**.
+> **Note:** Manage products and widgets from **Payment Links → Widgets**. API Keys stay under **User Profile → Developer API Keys**.
 
 ---
 
@@ -397,7 +395,6 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 
 - **Payments go to your Achylo wallet address**
 - **Wallet address configured automatically** during widget creation
-- **Same flow as V1** for end customer
 
 ### Origin Whitelist
 
@@ -417,13 +414,12 @@ Supported patterns: exact HTTPS URLs (e.g. `https://yourstore.com`), wildcards (
 
 ### Payment Link Expiration
 
-Widget V2 and Widget V1 share the same **15-minute checkout window** for auto-generated links. The countdown starts when the link is **created**, not when the customer opens the payment page.
+Widget V2 uses a **15-minute checkout window** for auto-generated links. The countdown starts when the link is **created**, not when the customer opens the payment page.
 
 | Widget type | When the link is created | Duration |
 |-------------|--------------------------|----------|
 | **Product widget** | On customer click — checkout generates a new link | **15 minutes** (fixed) |
 | **Payment Link widget** | When you created the linked payment link (before embedding) | Whatever you set in `expiresInMinutes` (min **15m**, max **24h**) |
-| **Widget V1 embed button** | On customer click | **15 minutes** (fixed) |
 
 ### What happens if the link expires?
 
@@ -433,18 +429,6 @@ When creating payment links via API or dashboard, `expiresInMinutes` must be one
 
 ---
 
-## Products vs Direct Links
-
-| Feature | Product (V2) | Direct Link (V1) |
-|---------|--------------|------------------|
-| **Configuration** | Server-driven | Client-side |
-| **Security** | Maximum | Good |
-| **Fixed amounts** | Yes | Yes |
-| **Variable amounts** | Yes | No |
-| **Recurring billing** | Yes | No |
-| **Wallet address receiver** | Yes | Yes |
-
----
 
 ## Framework Examples
 
@@ -607,7 +591,7 @@ X-API-Key: YOUR_API_KEY
 
 ### Public Widget SDK (no auth)
 
-Called automatically by `widget.js` — same URL pattern as Widget V1 (`/api/payment-links/widget`).
+Called automatically by `widget.js`.
 
 ```http
 GET https://api.achylo.com/api/payment-links/widget-v2/:widgetId
@@ -654,26 +638,8 @@ X-API-Key: YOUR_API_KEY
 
 ---
 
-## Migration V1 → V2
-
-| V1 | V2 |
-|----|----|
-| `merchant-id` + `amount` | `widget-id` |
-| Client-side config | Server-driven |
-| Fixed amounts only | Fixed + variable |
-| Wallet address receiver | Wallet address receiver |
-
-**Migration benefits:**
-- More security (server-driven)
-- Variable amount support
-- Reusable products
-- Native wallet address
-
----
-
 ## Related Resources
 
 - [Payment Links API →](/developers/payment-links) – Programmatic payment links
 - [Webhooks →](/developers/webhooks) – Real-time notifications
 - [API Keys →](/developers/api-keys) – Manage API keys
-- [Payment Widgets V1 →](/developers/payment-widgets) – Legacy version

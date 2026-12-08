@@ -60,21 +60,13 @@ Full documentation: [Payment Links](/developers/payment-links)
 * **Ideal for:** Online stores, landing pages, donation buttons, and digital services.
 
 ```html
-<!-- Quick example: Payment button -->
-<script src="https://achylo.com/achylo.js"></script>
+<!-- Quick example: Widget v2 -->
+<script async src="https://www.achylo.com/widget.js?v=2.0.1"></script>
 
-<button 
-  class="achylo-pay-button"
-  data-merchant-id="wm_YOUR_WIDGET_ID"
-  data-amount="10.00"
-  data-currency="USDC"
-  data-description="Order #1234"
->
-  Pay with Crypto
-</button>
+<achylo-button widget-id="wgt_YOUR_WIDGET_ID"></achylo-button>
 ```
 
-Full documentation: [Payment Widgets](/developers/payment-widgets)
+Full documentation: [Payment Widgets V2](/developers/payment-widgets-v2)
 
 ---
 

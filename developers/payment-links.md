@@ -21,9 +21,7 @@ Achylo offers **3 ways** to generate payment links, depending on your technical 
 Ideal for merchants who don't want to integrate APIs. Embed a payment button on your website without backend code.
 
 - **Authentication**: No API Key required
-- **How it works**:
-  - **Widget V1** (`achylo.js`): `POST /api/payment-links/widget` on button click
-  - **Widget V2** (`widget.js`): `GET /api/payment-links/widget-v2/:widgetId` (resolve config) and `POST /api/payment-links/widget-v2/:widgetId/checkout` (checkout)
+- **How it works** (`widget.js`): `GET /api/payment-links/widget-v2/:widgetId` (resolve config) and `POST /api/payment-links/widget-v2/:widgetId/checkout` (checkout)
 - **Usage**: Create the widget from the dashboard, copy the embed code, paste it on your site
 
 **Step-by-step setup from the Dashboard (V2 recommended):**
@@ -37,9 +35,7 @@ Ideal for merchants who don't want to integrate APIs. Embed a payment button on 
 
 > If you have no products yet, the New Widget wizard requires creating one before you can continue.
 
-> **Legacy V1:** old `achylo-button` widgets may still appear under **User Profile → Payment Widgets**. New integrations should use [Payment Widgets V2](/developers/payment-widgets-v2) from **Payment Links → Widgets**.
-
-**Full documentation**: [Payment Widgets V2 →](/developers/payment-widgets-v2) · [Payment Widgets V1 (deprecated) →](/developers/payment-widgets)
+**Full documentation**: [Payment Widgets V2 →](/developers/payment-widgets-v2)
 
 ---
 
@@ -169,12 +165,11 @@ Not all payment links expire the same way. It depends on **how** the link was cr
 
 | Source | When `expires_at` is set | Duration |
 |--------|--------------------------|----------|
-| **Widget V1 button click** | At checkout (auto-generated) | **15 minutes** (fixed) |
 | **Widget V2 Product checkout** | At checkout (auto-generated) | **15 minutes** (fixed) |
 | **Widget V2 Payment Link widget** | When you created the linked payment link | Your chosen `expiresInMinutes` |
 | **API / dashboard** (`POST /api/payment-links`) | At creation | Your chosen `expiresInMinutes` (default **15**) |
 
-The countdown starts at **link creation**, not when the customer opens the payment page. If a customer clicks a Product or V1 widget again, a **new** link with a fresh 15-minute window is generated.
+The countdown starts at **link creation**, not when the customer opens the payment page. If a customer clicks a Product widget again, a **new** link with a fresh 15-minute window is generated.
 
 When a link expires:
 
@@ -182,7 +177,7 @@ When a link expires:
 - The hosted checkout page returns `410 Payment link has expired`
 - A background job runs every **15 minutes** to mark overdue pending links
 
-See also: [Payment Widgets V1 →](/developers/payment-widgets#payment-link-expiration) · [Payment Widgets V2 →](/developers/payment-widgets-v2#payment-link-expiration)
+See also: [Payment Widgets V2 →](/developers/payment-widgets-v2#payment-link-expiration)
 
 ---
 

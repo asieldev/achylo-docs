@@ -1,6 +1,6 @@
 # Postman Step-by-Step Guide
 
-Complete guide to test the Achylo Pay API using **Postman**. Covers both **V1** and **V2** widget creation flows.
+Complete guide to test the Achylo Pay API using **Postman**. Covers the **V2** widget creation flow.
 
 ---
 
@@ -34,195 +34,7 @@ Select your environment from the dropdown in the top-right corner of Postman.
 
 ---
 
-## Flow A: Create a V1 Widget (Simple)
-
-V1 widgets require amount and currency to be set on the frontend (client-side configuration).
-
----
-
-### Step 1 — Create Widget Merchant
-
-Creates a V1 widget with domain whitelist.
-
-```
-POST {{base_url}}/api/widget-merchants
-```
-
-**Headers:**
-
-| Key | Value |
-|-----|-------|
-| `X-API-Key` | `{{api_key}}` |
-| `Content-Type` | `application/json` |
-
-**Body (JSON):**
-
-> `origins` is optional. Omit it or send `[]` to create a **public** V1 widget embeddable from any domain.
-
-```json
-{
-  "origins": [
-    "https://yourstore.com",
-    "https://www.yourstore.com",
-    "http://localhost:3000"
-  ],
-  "payoutAddress": "{{smart_account}}"
-}
-```
-
-**Expected Response (201):**
-
-```json
-{
-  "id": 1,
-  "merchantId": "achylo_a1b2c3d4",
-  "creatorAddress": "0x...",
-  "payoutAddress": "0x...",
-  "origins": ["https://yourstore.com", "https://www.yourstore.com", "http://localhost:3000"],
-  "active": true,
-  "createdAt": "2025-06-19T00:00:00.000Z"
-}
-```
-
-> **Note:** Save the `merchantId` — you'll need it for the embed code.
-
----
-
-### Step 2 — List Your Widgets
-
-```
-GET {{base_url}}/api/widget-merchants
-```
-
-**Headers:**
-
-| Key | Value |
-|-----|-------|
-| `X-API-Key` | `{{api_key}}` |
-
-**Expected Response (200):**
-
-```json
-{
-  "merchants": [
-    {
-      "id": 1,
-      "merchantId": "achylo_a1b2c3d4",
-      "payoutAddress": "0x...",
-      "origins": ["https://yourstore.com"],
-      "active": true,
-      "createdAt": "2025-06-19T00:00:00.000Z"
-    }
-  ]
-}
-```
-
----
-
-### Step 3 — Update Widget Origins
-
-```
-PATCH {{base_url}}/api/widget-merchants/achylo_a1b2c3d4
-```
-
-**Headers:**
-
-| Key | Value |
-|-----|-------|
-| `X-API-Key` | `{{api_key}}` |
-| `Content-Type` | `application/json` |
-
-**Body (JSON):**
-
-> Send `"origins": []` to make the V1 widget public. If origins are listed, only those domains can use the widget.
-
-```json
-{
-  "origins": [
-    "https://yourstore.com",
-    "https://www.yourstore.com",
-    "https://newdomain.com"
-  ]
-}
-```
-
-**Expected Response (200):**
-
-```json
-{
-  "id": 1,
-  "merchantId": "achylo_a1b2c3d4",
-  "origins": ["https://yourstore.com", "https://www.yourstore.com", "https://newdomain.com"],
-  "active": true,
-  "updatedAt": "2025-06-19T01:00:00.000Z"
-}
-```
-
----
-
-### Step 4 — Get Widget (Public)
-
-This endpoint is public — no authentication needed.
-
-```
-GET {{base_url}}/api/widget-merchants/achylo_a1b2c3d4
-```
-
-**No headers required.**
-
-**Expected Response (200):**
-
-```json
-{
-  "merchantId": "achylo_a1b2c3d4",
-  "payoutAddress": "0x...",
-  "origins": ["https://yourstore.com", "https://www.yourstore.com"]
-}
-```
-
----
-
-### Step 5 — Deactivate Widget
-
-```
-DELETE {{base_url}}/api/widget-merchants/achylo_a1b2c3d4
-```
-
-**Headers:**
-
-| Key | Value |
-|-----|-------|
-| `X-API-Key` | `{{api_key}}` |
-
-**Expected Response (200):**
-
-```json
-{
-  "success": true,
-  "message": "Merchant deactivated"
-}
-```
-
----
-
-### Step 6 — Use the Embed Code
-
-Paste this on your website:
-
-```html
-<script src="https://achylo.com/achylo.js?v=5"></script>
-
-<achylo-button
-  merchant-id="achylo_a1b2c3d4"
-  amount="29.99"
-  currency="USDC"
-  label="Pay with Crypto">
-</achylo-button>
-```
-
----
-
-## Flow B: Create a V2 Widget (Server-Driven)
+## Create a V2 Widget (Server-Driven)
 
 V2 widgets use a **server-driven architecture**: you create a Product first (or use the bundle endpoint), then associate it with a Widget. The frontend only uses the `widget-id` — no amount or currency exposed.
 
@@ -627,7 +439,7 @@ POST {{base_url}}/api/payment-links/widget-v2/wgt_i9j0k1l2/checkout
 
 **Expected Response (200):**
 
-> **Expiration**: Product and V1 widget checkouts generate a new payment link with a **15-minute** expiry (`expires_at = now + 15 min`). Payment Link widgets reuse an existing link and keep whatever `expiresInMinutes` was set at creation. After expiry, the checkout returns `410 Payment link has expired`.
+> **Expiration**: Product widget checkouts generate a new payment link with a **15-minute** expiry (`expires_at = now + 15 min`). Payment Link widgets reuse an existing link and keep whatever `expiresInMinutes` was set at creation. After expiry, the checkout returns `410 Payment link has expired`.
 
 ```json
 {
@@ -704,16 +516,6 @@ Paste this on your website:
 
 Base: `https://api.achylo.com` (use as Postman `{{base_url}}`)
 
-### V1 Widget Endpoints
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| `POST` | `/api/widget-merchants` | API Key or JWT | Create V1 widget |
-| `GET` | `/api/widget-merchants` | API Key or JWT | List your widgets |
-| `GET` | `/api/widget-merchants/:merchantId` | Public | Get widget info |
-| `PATCH` | `/api/widget-merchants/:merchantId` | API Key or JWT | Update origins |
-| `DELETE` | `/api/widget-merchants/:merchantId` | API Key or JWT | Deactivate widget |
-
 ### V2 Product Endpoints
 
 | Method | Endpoint | Auth | Description |
@@ -749,7 +551,7 @@ Base: `https://api.achylo.com` (use as Postman `{{base_url}}`)
 | `404` | `Product not found or not active` | Check product ID and that it's active |
 | `404` | `Widget not found` | Check widget ID |
 | `403` | `Origin not allowed` | Add your domain to the widget's origin whitelist |
-| `410` | `Payment link has expired` | Link exceeded its `expiresAt` — create a new checkout (Product/V1) or a new payment link |
+| `410` | `Payment link has expired` | Link exceeded its `expiresAt` — create a new checkout (Product) or a new payment link |
 | `429` | `Too many requests` | Wait and retry — rate limit exceeded |
 
 ---

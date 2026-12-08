@@ -127,15 +127,6 @@ Full agent + Forwarder setup: [Achylo MCP](/developers/mcp).
 | `PUT` | `/api/v1/widgets/:id` | Update |
 | `DELETE` | `/api/v1/widgets/:id` | Delete |
 
-### Widgets V1 (legacy merchants)
-
-| Method | Path |
-|--------|------|
-| `POST` | `/api/widget-merchants` |
-| `GET` | `/api/widget-merchants` |
-| `PATCH` | `/api/widget-merchants/:merchantId` |
-| `DELETE` | `/api/widget-merchants/:merchantId` |
-
 ### Market / wallet reads
 
 | Method | Path | Scope |
@@ -303,31 +294,7 @@ curl -sS -X DELETE "$BASE/api/v1/widgets/wgt_def67890" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 ```
 
-### 4. Widgets V1 (legacy)
-
-```bash
-curl -sS -X POST "$BASE/api/widget-merchants" \
-  -H "X-API-Key: $ACHYLO_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "origins": ["https://yourstore.com"],
-    "payoutAddress": "0xYOUR_WALLET_ADDRESS",
-    "webhookUrl": "https://yoursite.com/webhooks/achylo"
-  }'
-
-curl -sS "$BASE/api/widget-merchants" \
-  -H "X-API-Key: $ACHYLO_API_KEY"
-
-curl -sS -X PATCH "$BASE/api/widget-merchants/achylo_a1b2c3d4" \
-  -H "X-API-Key: $ACHYLO_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{ "origins": ["https://yourstore.com", "https://newdomain.com"] }'
-
-curl -sS -X DELETE "$BASE/api/widget-merchants/achylo_a1b2c3d4" \
-  -H "X-API-Key: $ACHYLO_API_KEY"
-```
-
-### 5. Market / wallet reads
+### 4. Market / wallet reads
 
 ```bash
 curl -sS "$BASE/api/v1/market/fiat-currencies" \
@@ -343,7 +310,7 @@ curl -sS "$BASE/api/v1/p2p/public-orders?limit=20&offset=0" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 ```
 
-### 6. Automation reads
+### 5. Automation reads
 
 ```bash
 curl -sS "$BASE/api/v1/automation/config" \
@@ -361,7 +328,7 @@ curl -sS "$BASE/api/v1/automation/operations/OPERATION_UUID" \
 
 Bind `smart_account_address` on the key (dashboard) or pass `?user=0x…` for permissions / payment-methods.
 
-### 7. Automation writes (P2P)
+### 6. Automation writes (P2P)
 
 Require bound agent scopes + Forwarder grants. Same `Idempotency-Key` must not be reused with different bodies.
 
@@ -445,7 +412,7 @@ curl -sS -X POST "$BASE/api/v1/automation/escrows/0xORDER_ID/reclaim" \
 
 Most writes return `202` — poll `/api/v1/automation/operations/:id`.
 
-### 8. MCP smoke test
+### 7. MCP smoke test
 
 ```bash
 curl -sS -X POST "$BASE/mcp" \
@@ -455,7 +422,7 @@ curl -sS -X POST "$BASE/mcp" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-### 9. Merchant invoices
+### 8. Merchant invoices
 
 ```bash
 curl -sS "$BASE/api/payment-invoices/merchant/0xYOUR_ADDRESS" \
@@ -564,6 +531,5 @@ Full guide: [Achylo MCP (Agentic Payments)](/developers/mcp)
 - [Quickstart](/developers/quickstart)
 - [Payment Links](/developers/payment-links)
 - [Payment Widgets V2](/developers/payment-widgets-v2)
-- [Payment Widgets V1](/developers/payment-widgets)
 - [Webhooks](/developers/webhooks)
 - [Achylo MCP](/developers/mcp)

@@ -22,7 +22,6 @@
   * [API Keys](developers/api-keys.md)
   * [Achylo MCP (Agentic Payments)](developers/mcp.md)
   * [Payment Links](developers/payment-links.md)
-  * [Payment Widgets](developers/payment-widgets.md)
   * [Payment Widgets V2](developers/payment-widgets-v2.md)
   * [Price Oracle (On-Chain)](developers/price-oracle.md)
   * [Postman Guide](developers/postman-guide.md)
