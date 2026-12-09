@@ -1,6 +1,6 @@
 # API Keys
 
-API Keys let your servers call the Achylo API without a wallet signature on every request. They are the recommended auth method for programmatic integrations.
+API Keys let your servers call the Achylo API without a wallet signature on every request. They are the recommended auth method for programmatic integrations. All API keys and agent integrations require an **active on-chain Gold membership**.
 
 ## Base URL
 

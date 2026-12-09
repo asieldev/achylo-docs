@@ -2,7 +2,7 @@
 
 **Achylo MCP** is the remote Model Context Protocol server for Achylo. It exposes **read and write** tools that call the Achylo API. It does not hold CDP signing keys; P2P writes still need on-chain OperatorForwarder grants.
 
-> **Summary:** New here? Start at **[Connect step by step](#connect-step-by-step-start-here)** (Cursor, Claude Code, Claude Desktop, DeepSeek, or your own server with an API key). Endpoint: `https://mcp.achylo.com/mcp`. Auth: bound API key or OAuth. Writes need Forwarder grants; poll `get_operation` after async P2P tools.
+> **Summary:** New here? Start at **[Connect step by step](#connect-step-by-step-start-here)** (Cursor, Claude Code, Claude Desktop, DeepSeek, or your own server with an API key). Endpoint: `https://mcp.achylo.com/mcp`. Auth: bound API key or OAuth. **Active on-chain Gold membership is required.** Writes need Forwarder grants; poll `get_operation` after async P2P tools.
 
 The same scopes / Forwarder grants also power the **Automation REST** API (`/api/v1/automation`) if you call Achylo from your own backend instead of an MCP host.
 
