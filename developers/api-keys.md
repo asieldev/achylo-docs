@@ -35,16 +35,17 @@ achylo_9f2c…4b1e
 
 ## Limits
 
-- **Maximum 10 active keys** per account
+- **One active key per agent**
+- **Maximum 10 active agents/keys** per account
 - Keys do not expire automatically — revoke them when no longer needed
 
 ## Managing keys via the Dashboard
 
 1. Go to [achylo.com](https://achylo.com) and connect your wallet
-2. Open **User Profile** (top right)
-3. Scroll to **Developer API Keys**
-4. Enter an optional label (e.g. `"Production"`, `"Staging"`)
-5. Click **New Key** — the key is displayed **once only**
+2. Open **User Profile → Developer / Agents**
+3. Create an **agent**, choose its scopes and optional amount policy
+4. The agent's API key is generated automatically and displayed **once only**
+5. Save the key immediately; if you lose it, revoke it and generate a replacement
 
 <p align="center">
   <img src="/assets/images/ui-api-key.png" alt="API Key" width="75%" />
@@ -62,8 +63,9 @@ With **only** `X-API-Key` (no JWT), your backend can call the endpoints below. W
 
 | Key type | Reads (scoped) | Writes (scoped) | Products / Widgets |
 |----------|----------------|-----------------|--------------------|
-| **Unbound** (legacy, no agent) | Allowed for all read scopes | Denied (`SCOPE_DENIED`) | Allowed (no agent scope check) |
-| **Bound** to an API Agent | Only scopes toggled on the agent | Only write scopes toggled + Forwarder for P2P | Allowed (acts as the key owner) |
+| **Agent key** | Only scopes enabled on its agent | Only write scopes enabled + Forwarder for P2P | Allowed (acts as the agent owner) |
+
+There are no unbound/legacy keys. Every API key belongs to one agent.
 
 Amounts on Payment Links / P2P may also hit agent policy (`maxAmountUsdc` / `dailyCapUsdc`).
 

@@ -45,7 +45,7 @@ Inside that tab you can manage **Products** and **Widgets** (V2), including embe
 
 **Typical dashboard flow:** create or reuse a **Product** → **New Widget** → select that product → optional origins → generate. One product can power many widgets.
 
-> **Note:** Manage products and widgets from **Payment Links → Widgets**. API Keys stay under **User Profile → Developer API Keys**.
+> **Note:** Manage products and widgets from **Payment Links → Widgets**. API keys are managed under **User Profile → Developer / Agents**.
 
 ---
 

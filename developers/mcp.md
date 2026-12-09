@@ -38,7 +38,7 @@ If you only want to **read** prices / orders / payment links, scopes on the agen
 1. Go to [achylo.com](https://achylo.com) and connect your wallet.
 2. Open **User Profile → Developer / Agents**.
 3. Create an **API Agent**. Turn on the scopes you need (start with reads: `oracle:read`, `fiat:read`, `p2p:orders:read`, `payment_links:read`, `automation:config`, `automation:operations`).
-4. Click **Create bound key**. Copy the value once. It looks like `achylo_` + a long hex string.
+4. The agent's API key is generated automatically. Copy it once; it looks like `achylo_` + a long hex string.
 5. Store it as an environment variable on your machine (never commit it to git):
 
 ```bash
@@ -46,7 +46,7 @@ If you only want to **read** prices / orders / payment links, scopes on the agen
 export ACHYLO_API_KEY='achylo_your_key_here'
 ```
 
-> **Note:** An unbound / legacy key can **read** but **cannot write**. For MCP writes, the key must be **bound** to an agent that has the write scopes.
+> **Note:** Every API key belongs to one agent. The agent's scopes determine both reads and writes.
 
 ### Step 2: Pick how you will connect
 
@@ -514,8 +514,6 @@ Agent configuration is **UI-only** (wallet session). You do not call an Agents R
 ### API Agent + bound key
 
 Same as [Step 1](#step-1-create-the-api-key-in-achylo-5-minutes). Toggle scopes carefully; optional policy: `maxAmountUsdc` / `dailyCapUsdc`.
-
-**Legacy unbound keys** keep full **read** access but **cannot write**. Prefer a bound key for MCP.
 
 #### Scope catalog
 
@@ -1014,7 +1012,7 @@ Statuses: `queued` → `pending` → `success` | `failed` | `unknown`. Same `Ide
 
 | Symptom | Likely cause |
 |---------|----------------|
-| `SCOPE_DENIED` | Agent lacks the scope — or unbound key tried a write |
+| `SCOPE_DENIED` | Agent lacks the scope |
 | `POLICY_DENIED` | Amount exceeds agent `maxAmountUsdc` / `dailyCapUsdc` |
 | Permission expired / no uses left | Forwarder panel → Activate again |
 | Amount too high | Above Forwarder max amount |
