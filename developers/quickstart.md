@@ -29,7 +29,7 @@ Your server                    Achylo API                   Your customer
 
 ## Step 1 — Get your API Key
 
-Log in to [achylo.com](https://achylo.com), open **User Profile → Developer / Agents**, and create an agent with the scopes you need. Its API key is generated automatically and shown once.
+Log in to [achylo.com](https://achylo.com), open **User Profile → Agents & API keys**, and create an agent with the scopes you need. Its API key is generated automatically and shown once.
 
 > The key is shown **only once**. Store it securely (e.g. environment variable).
 

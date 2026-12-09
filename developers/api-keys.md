@@ -42,7 +42,7 @@ achylo_9f2c…4b1e
 ## Managing keys via the Dashboard
 
 1. Go to [achylo.com](https://achylo.com) and connect your wallet
-2. Open **User Profile → Developer / Agents**
+2. Open **User Profile → Agents & API keys**
 3. Create an **agent**, choose its scopes and optional amount policy
 4. The agent's API key is generated automatically and displayed **once only**
 5. Save the key immediately; if you lose it, revoke it and generate a replacement

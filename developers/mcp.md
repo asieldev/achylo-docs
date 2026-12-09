@@ -36,7 +36,7 @@ If you only want to **read** prices / orders / payment links, scopes on the agen
 ### Step 1: Create the API key in Achylo (5 minutes)
 
 1. Go to [achylo.com](https://achylo.com) and connect your wallet.
-2. Open **User Profile → Developer / Agents**.
+2. Open **User Profile → Agents & API keys**.
 3. Create an **API Agent**. Turn on the scopes you need (start with reads: `oracle:read`, `fiat:read`, `p2p:orders:read`, `payment_links:read`, `automation:config`, `automation:operations`).
 4. The agent's API key is generated automatically. Copy it once; it looks like `achylo_` + a long hex string.
 5. Store it as an environment variable on your machine (never commit it to git):
