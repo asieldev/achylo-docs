@@ -60,13 +60,13 @@ Full documentation: [Payment Links](/developers/payment-links)
 * **Ideal for:** Online stores, landing pages, donation buttons, and digital services.
 
 ```html
-<!-- Quick example: Widget v2 -->
+<!-- Quick example: Widget -->
 <script async src="https://www.achylo.com/widget.js?v=2.0.1"></script>
 
 <achylo-button widget-id="wgt_YOUR_WIDGET_ID"></achylo-button>
 ```
 
-Full documentation: [Payment Widgets V2](/developers/payment-widgets-v2)
+Full documentation: [Payment Widgets](/developers/payment-widgets-v2)
 
 ---
 

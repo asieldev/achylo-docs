@@ -47,12 +47,6 @@ achylo_9f2c…4b1e
 4. The agent's API key is generated automatically and displayed **once only**
 5. Save the key immediately; if you lose it, revoke it and generate a replacement
 
-<p align="center">
-  <img src="/assets/images/ui-api-key.png" alt="API Key" width="75%" />
-</p>
-
-<p align="center"><strong>Img. No.1. API Key.</strong></p>
-
 ---
 
 ## What an API Key can access
@@ -108,7 +102,7 @@ Full agent + Forwarder setup: [Achylo MCP](/developers/mcp).
 | `GET` | `/api/payment-links/:id` | public; if key sent → `payment_links:read` |
 | `DELETE` | `/api/payment-links/:id` | `payment_links:write` |
 
-### Products (Widgets V2)
+### Products (Widgets)
 
 | Method | Path | Notes |
 |--------|------|-------|
@@ -118,7 +112,7 @@ Full agent + Forwarder setup: [Achylo MCP](/developers/mcp).
 | `PUT` | `/api/v1/products/:id` | Update |
 | `DELETE` | `/api/v1/products/:id` | Soft-delete |
 
-### Widgets V2
+### Widgets
 
 | Method | Path | Notes |
 |--------|------|-------|
@@ -247,7 +241,7 @@ curl -sS -X DELETE "$BASE/api/v1/products/prod_abc12345" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 ```
 
-### 3. Widgets V2
+### 3. Widgets
 
 ```bash
 # Bundle: product + widget
@@ -532,6 +526,6 @@ Full guide: [Achylo MCP (Agentic Payments)](/developers/mcp)
 
 - [Quickstart](/developers/quickstart)
 - [Payment Links](/developers/payment-links)
-- [Payment Widgets V2](/developers/payment-widgets-v2)
+- [Payment Widgets](/developers/payment-widgets-v2)
 - [Webhooks](/developers/webhooks)
 - [Achylo MCP](/developers/mcp)

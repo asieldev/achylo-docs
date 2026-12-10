@@ -1,4 +1,4 @@
-# Payment Widgets v2
+# Payment Widgets
 
 Add a **"Pay with Crypto"** button to any website with the new server-driven architecture. More secure, flexible, and fully server-driven.
 
@@ -35,7 +35,7 @@ V2 uses a **server-driven** approach for maximum security:
 
 ## Dashboard Location
 
-Products and Widget v2 are managed only from the **Payment Links** page (`/payment-links`) — not under Stats, and not as the primary flow in User Profile.
+Products and Widget are managed only from the **Payment Links** page (`/payment-links`) — not under Stats, and not as the primary flow in User Profile.
 
 1. Go to [achylo.com](https://achylo.com) and log in
 2. Open **Payment Links** (Tools menu, or the Links entry in the app nav)
@@ -325,7 +325,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 ### Embed Code
 
 ```html
-<!-- Achylo Widget v2 -->
+<!-- Achylo Widget -->
 <script async src="https://achylo.com/widget.js?v=1.7"></script>
 
 <achylo-button widget-id="wgt_def67890"></achylo-button>
@@ -414,7 +414,7 @@ Supported patterns: exact HTTPS URLs (e.g. `https://yourstore.com`), wildcards (
 
 ### Payment Link Expiration
 
-Widget V2 uses a **15-minute checkout window** for auto-generated links. The countdown starts when the link is **created**, not when the customer opens the payment page.
+Widget uses a **15-minute checkout window** for auto-generated links. The countdown starts when the link is **created**, not when the customer opens the payment page.
 
 | Widget type | When the link is created | Duration |
 |-------------|--------------------------|----------|

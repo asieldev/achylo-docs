@@ -35,7 +35,7 @@ Ideal for merchants who don't want to integrate APIs. Embed a payment button on 
 
 > If you have no products yet, the New Widget wizard requires creating one before you can continue.
 
-**Full documentation**: [Payment Widgets V2 →](/developers/payment-widgets-v2)
+**Full documentation**: [Payment Widgets →](/developers/payment-widgets-v2)
 
 ---
 
@@ -165,8 +165,8 @@ Not all payment links expire the same way. It depends on **how** the link was cr
 
 | Source | When `expires_at` is set | Duration |
 |--------|--------------------------|----------|
-| **Widget V2 Product checkout** | At checkout (auto-generated) | **15 minutes** (fixed) |
-| **Widget V2 Payment Link widget** | When you created the linked payment link | Your chosen `expiresInMinutes` |
+| **Widget Product checkout** | At checkout (auto-generated) | **15 minutes** (fixed) |
+| **Widget Payment Link widget** | When you created the linked payment link | Your chosen `expiresInMinutes` |
 | **API / dashboard** (`POST /api/payment-links`) | At creation | Your chosen `expiresInMinutes` (default **15**) |
 
 The countdown starts at **link creation**, not when the customer opens the payment page. If a customer clicks a Product widget again, a **new** link with a fresh 15-minute window is generated.
@@ -177,7 +177,7 @@ When a link expires:
 - The hosted checkout page returns `410 Payment link has expired`
 - A background job runs every **15 minutes** to mark overdue pending links
 
-See also: [Payment Widgets V2 →](/developers/payment-widgets-v2#payment-link-expiration)
+See also: [Payment Widgets →](/developers/payment-widgets-v2#payment-link-expiration)
 
 ---
 
