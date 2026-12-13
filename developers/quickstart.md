@@ -37,6 +37,10 @@ Log in to [achylo.com](https://achylo.com), open **User Profile → Agents & API
 export ACHYLO_API_KEY="achylo_your_key_here"
 ```
 
+> API Keys use the wallet address linked to your Achylo account. If the key was
+> created before this security update, sign in again from the dashboard. Without
+> a verified wallet, creating a payment link returns `409 WALLET_NOT_BOUND`.
+
 ---
 
 ## Step 2 — Create a Payment Link
@@ -48,7 +52,6 @@ curl -X POST https://api.achylo.com/api/payment-links \
   -d @- <<'EOF'
 {
   "amount": "10000000",
-  "receiver": "0xYOUR_WALLET_ADDRESS",
   "description": "Order #1234",
   "expiresInMinutes": 1440,
   "webhookUrl": "https://yoursite.com/webhooks/achylo",
@@ -63,7 +66,6 @@ EOF
   "paymentId": "be66da05-9590-437a-a557-f83c34de45d7",
   "paymentUrl": "https://achylo.com/pay/be66da05-...",
   "amount": "10000000",
-  "receiver": "0xyour_wallet",
   "description": "Order #1234",
   "status": "pending",
   "chainId": 8453,

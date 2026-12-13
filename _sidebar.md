@@ -32,6 +32,7 @@
 
 * Security
   * [Wallet Protection / MFA](security/2fa.md)
+  * [Account & Payment Security](security/account-security.md)
 
 * Contact
   * [Community](contacto/comunidad.md)

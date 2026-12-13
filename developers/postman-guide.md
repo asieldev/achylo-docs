@@ -24,7 +24,7 @@ Click **"Environments"** → **"+"** and add these variables:
 |----------|-------|
 | `base_url` | `https://api.achylo.com` (production Achylo API) |
 | `api_key` | `achylo_YOUR_API_KEY_HERE` |
-| `smart_account` | `0xYOUR_WALLET_ADDRESS` |
+| `wallet_address` | `0xYOUR_WALLET_ADDRESS` |
 
 Use `{{base_url}}` in every request. Production is always `https://api.achylo.com`.
 
@@ -211,7 +211,7 @@ POST {{base_url}}/api/v1/widgets
 {
   "resourceType": "product",
   "resourceId": "prod_e5f6g7h8",
-  "payoutAddress": "{{smart_account}}",
+  "payoutAddress": "{{wallet_address}}",
   "originWhitelist": [
     "https://yourstore.com",
     "https://www.yourstore.com",
@@ -267,7 +267,7 @@ POST {{base_url}}/api/v1/widgets/bundle
     "amount": "29.99",
     "allowCustomAmount": false
   },
-  "payoutAddress": "{{smart_account}}",
+  "payoutAddress": "{{wallet_address}}",
   "originWhitelist": [
     "https://yourstore.com",
     "https://www.yourstore.com",
@@ -287,7 +287,7 @@ POST {{base_url}}/api/v1/widgets/bundle
     "description": "Support our project",
     "allowCustomAmount": true
   },
-  "payoutAddress": "{{smart_account}}",
+  "payoutAddress": "{{wallet_address}}",
   "originWhitelist": ["https://yourstore.com"]
 }
 ```

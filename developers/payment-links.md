@@ -2,6 +2,11 @@
 
 Payment links let you generate a hosted USDC checkout page on Base. Share the URL with your customer — they connect their wallet and pay.
 
+> **Strict receiver model:** a payment link always pays the verified Smart
+> Account bound to the authenticated account. The API no longer accepts an
+> arbitrary `receiver`. If no verified binding exists, creation fails with
+> `409 WALLET_NOT_BOUND`.
+
 ## Base URL
 
 ```
@@ -60,7 +65,7 @@ https://achylo.com/pay/f7c3a8e1-2b4d-4f9a-8c1e-9d7f2a5b3c6e
 Ideal for backend integrations, payment automation, and custom systems.
 
 - **Endpoint**: `POST https://api.achylo.com/api/payment-links`
-- **Authentication**: Requires API Key
+- **Authentication**: JWT (wallet session) or API Key
 - **Configuration**: Full control over parameters (webhooks, custom expiration, etc.)
 - **Usage**: Integrate with your backend, e-commerce, CRM, or billing system
 
@@ -81,13 +86,26 @@ Content-Type: application/json
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `amount` | string | Yes | Amount in micro-USDC. `"1000000"` = 1 USDC |
-| `receiver` | string | Yes | Ethereum address that receives the payment |
+| `receiver` | string | — | Optional/deprecated. If sent, it must match your account wallet or the API returns `403 RECEIVER_NOT_OWNED`. |
 | `description` | string | — | Order description (max 500 chars) |
-| `expiresInMinutes` | number | Yes | Expiry in minutes. Allowed values: `15`, `60`, `360`, `720`, `1440` (15m, 1h, 6h, 12h, 24h). Defaults to `15` |
+| `expiresInMinutes` | number | — | Expiry in minutes. Allowed values: `15`, `60`, `360`, `720`, `1440` (15m, 1h, 6h, 12h, 24h). Defaults to `15`. |
 | `webhookUrl` | string | — | HTTPS URL to receive payment events |
 | `webhookSecret` | string | — | Your hex secret for HMAC verification (32–64 chars). If omitted, one is auto-generated and returned once |
 
-### Response `201`
+## Account wallet
+
+Payment links always pay the wallet address linked to your Achylo account. You
+do not need to send a destination address.
+
+If you send `receiver`, it must match your account wallet.
+
+| HTTP | Code | Cause |
+|---|---|---|
+| 403 | `RECEIVER_NOT_OWNED` | Body `receiver` differs from your account wallet |
+| 403 | `WALLET_MISMATCH` | API Key belongs to a different wallet |
+| 409 | `WALLET_NOT_BOUND` | Sign in again so Achylo can verify your account wallet |
+
+## Response `201`
 
 ```json
 {
@@ -137,11 +155,41 @@ This endpoint is **public** — no authentication required. It is used by the ho
 | Status | Meaning |
 |--------|---------|
 | `pending` | Awaiting payment |
-| `paid` | Payment confirmed on-chain |
+| `escrow_funded` | Escrow funded and `PaymentSubmitted` seen; link is closed for new payments |
+| `paid` | Direct payment confirmed (`PaymentReceived`) or escrow `FundsReleased` |
+| `reclaimed` | Escrow reclaimed by the seller |
 | `expired` | Link expired before payment |
 | `cancelled` | Cancelled by the creator |
 
 ---
+
+## Payment lifecycle
+
+### Direct payment
+
+```
+payer → PaymentReceiver clone (USDC)
+      → settlement operator settles
+      → TransferWithFee.settleFromClone()
+      → PaymentReceived
+      → link paid
+```
+
+The backend never confirms from a client-provided `txHash`. There is no
+`POST /api/payment-links/:id/execute`.
+
+### Escrow payment
+
+```
+pending
+  → EscrowCreated/Funded          (link stays pending)
+  → PaymentSubmitted (buyer)      → escrow_funded
+  → FundsReleased                 → paid
+  → FundsReclaimed before submit  → pending
+```
+
+`POST /api/payment-links/:id/execute-escrow` only registers the deterministic
+orderId and returns `202`; it does not confirm the payment.
 
 ## Expiration
 
@@ -250,7 +298,8 @@ import fetch from 'node-fetch';
 
 interface CreatePaymentLinkParams {
   amount: string;
-  receiver: string;
+  /** @deprecated Achylo uses your account wallet. */
+  receiver?: string;
   description?: string;
   expiresInMinutes?: number;
   webhookUrl?: string;
@@ -294,7 +343,6 @@ async function createPaymentLink(
 // Usage
 const link = await createPaymentLink({
   amount: '10000000',        // 10 USDC
-  receiver: '0x992b874a...',
   description: 'Order #1234',
   expiresInMinutes: 1440,    // 24 hours
   webhookUrl: 'https://yoursite.com/webhooks/achylo',
@@ -338,7 +386,6 @@ ACHYLO_BASE_URL = 'https://api.achylo.com'
 
 def create_payment_link(
     amount: str,
-    receiver: str,
     description: Optional[str] = None,
     expires_in_minutes: Optional[int] = None,
     webhook_url: Optional[str] = None,
@@ -346,7 +393,6 @@ def create_payment_link(
 ) -> dict:
     payload = {
         'amount': amount,
-        'receiver': receiver,
     }
     if description:
         payload['description'] = description
@@ -380,7 +426,6 @@ def get_payment_link(payment_id: str) -> dict:
 # Usage
 link = create_payment_link(
     amount='10000000',        # 10 USDC
-    receiver='0x992b874a...',
     description='Order #1234',
     expires_in_minutes=1440,
     webhook_url='https://yoursite.com/webhooks/achylo',
@@ -478,7 +523,6 @@ $achylo = new AchyloClient(getenv('ACHYLO_API_KEY'));
 
 $link = $achylo->createPaymentLink([
     'amount'           => '10000000',    // 10 USDC
-    'receiver'         => '0x992b874a...',
     'description'      => 'Order #1234',
     'expiresInMinutes' => 1440,
     'webhookUrl'       => 'https://yoursite.com/webhooks/achylo',
@@ -500,11 +544,14 @@ echo 'Status: ' . $result['status'] . PHP_EOL; // → cancelled
 |------|-------|-------|
 | `400` | `amount must be a valid integer string` | Non-integer amount |
 | `400` | `Minimum amount is 1 USDC` | Amount below 1000000 |
-| `400` | `Invalid receiver address` | Malformed Ethereum address |
+| `400` | `Invalid receiver address` | Malformed `receiver` (only if provided) |
 | `400` | `Invalid webhookUrl` | URL failed SSRF validation |
 | `400` | `webhookSecret must be a hex string between 32 and 64 characters` | Invalid secret format |
 | `401` | `Unauthorized` | Missing or invalid API Key / JWT |
+| `403` | `RECEIVER_NOT_OWNED` | Body receiver differs from your account wallet |
+| `403` | `WALLET_MISMATCH` | API Key belongs to a different wallet |
 | `403` | `Forbidden — only the creator can cancel this link` | Trying to cancel someone else's link |
+| `409` | `WALLET_NOT_BOUND` | Sign in again so Achylo can verify your account wallet |
 | `409` | `Cannot cancel a link with status '...'` | Link is already `paid`, `expired`, or `cancelled` |
 | `429` | Too many requests | Rate limit exceeded |
 | `500` | `Failed to create payment link` | Internal server error |

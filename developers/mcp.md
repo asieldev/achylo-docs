@@ -1,6 +1,6 @@
 # Achylo MCP (Agentic Payments)
 
-**Achylo MCP** is the remote Model Context Protocol server for Achylo. It exposes **read and write** tools that call the Achylo API. It does not hold CDP signing keys; P2P writes still need on-chain OperatorForwarder grants.
+**Achylo MCP** is the remote Model Context Protocol server for Achylo. It exposes **read and write** tools that call the Achylo API. It does not hold signing keys; P2P writes still need on-chain OperatorForwarder grants.
 
 > **Summary:** New here? Start at **[Connect step by step](#connect-step-by-step-start-here)** (Cursor, Claude Code, Claude Desktop, DeepSeek, or your own server with an API key). Endpoint: `https://mcp.achylo.com/mcp`. Auth: bound API key or OAuth. **Active on-chain Gold membership is required.** Writes need Forwarder grants; poll `get_operation` after async P2P tools.
 
@@ -568,7 +568,7 @@ For each action you can set on / off, duration (**7 or 30 days**), max uses, and
 
 **Escrow USDC `approve`** (ERC-20 allowance) is **separate** from Forwarder grants. Approve the current Escrow in the profile panel for Sell / fund flows.
 
-Forwarder grants belong to your **Smart Account**, not to each API key. Several keys on the same account share them.
+Forwarder grants belong to your **account wallet**, not to each API key. Several keys on the same account share them.
 
 #### Suggested defaults
 
@@ -886,7 +886,7 @@ curl -sS "$BASE/api/v1/market/oracle/0" \
 curl -sS "$BASE/api/v1/market/fiat-currencies" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 
-curl -sS "$BASE/api/v1/wallet/usdc-balance?address=0xYOUR_SMART_ACCOUNT" \
+curl -sS "$BASE/api/v1/wallet/usdc-balance?address=0xYOUR_WALLET_ADDRESS" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 
 curl -sS "$BASE/api/v1/p2p/public-orders?limit=20&offset=0" \

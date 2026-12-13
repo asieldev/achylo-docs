@@ -33,6 +33,19 @@ Example:
 achylo_9f2c…4b1e
 ```
 
+## Account wallet
+
+Every API Key belongs to an agent owned by your Achylo account. The agent's
+wallet address must match your account wallet.
+
+- Payment links created with an API Key always pay your account wallet.
+- `receiver` is optional/deprecated; if sent it must match your account wallet.
+- Missing wallet verification: `409 WALLET_NOT_BOUND`.
+- Different wallet: `403 WALLET_MISMATCH`.
+
+Keys/agents created before this security update must be re-authenticated; there
+is no legacy fallback.
+
 ## Limits
 
 - **One active key per agent**
@@ -62,6 +75,14 @@ With **only** `X-API-Key` (no JWT), your backend can call the endpoints below. W
 There are no unbound/legacy keys. Every API key belongs to one agent.
 
 Amounts on Payment Links / P2P may also hit agent policy (`maxAmountUsdc` / `dailyCapUsdc`).
+
+### Account wallet errors
+
+| HTTP | Code | Cause |
+|---|---|---|
+| 409 | `WALLET_NOT_BOUND` | Sign in again so Achylo can verify your account wallet |
+| 403 | `WALLET_MISMATCH` | API Key belongs to a different wallet |
+| 403 | `RECEIVER_NOT_OWNED` | Payment-link body receiver differs from your account wallet |
 
 ### Scope catalog
 
@@ -177,7 +198,6 @@ curl -sS -X POST "$BASE/api/payment-links" \
   -H "Content-Type: application/json" \
   -d '{
     "amount": "10000000",
-    "receiver": "0xYOUR_WALLET_ADDRESS",
     "description": "Order #1234",
     "expiresInMinutes": 1440,
     "webhookUrl": "https://yoursite.com/webhooks/achylo",
@@ -197,7 +217,7 @@ curl -sS -X DELETE "$BASE/api/payment-links/PAYMENT_LINK_UUID" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 ```
 
-`amount` is **micro-USDC** (`1000000` = 1 USDC). `expiresInMinutes`: `15`, `60`, `360`, `720`, or `1440`.
+`amount` is **micro-USDC** (`1000000` = 1 USDC). `expiresInMinutes`: `15`, `60`, `360`, `720`, or `1440`. `receiver` is optional/deprecated; the server uses your account wallet.
 
 ### 2. Products
 
@@ -299,7 +319,7 @@ curl -sS "$BASE/api/v1/market/fiat-currencies" \
 curl -sS "$BASE/api/v1/market/oracle/0" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 
-curl -sS "$BASE/api/v1/wallet/usdc-balance?address=0xYOUR_SMART_ACCOUNT" \
+curl -sS "$BASE/api/v1/wallet/usdc-balance?address=0xYOUR_WALLET_ADDRESS" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 
 curl -sS "$BASE/api/v1/p2p/public-orders?limit=20&offset=0" \
@@ -322,7 +342,7 @@ curl -sS "$BASE/api/v1/automation/operations/OPERATION_UUID" \
   -H "X-API-Key: $ACHYLO_API_KEY"
 ```
 
-Bind `smart_account_address` on the key (dashboard) or pass `?user=0x…` for permissions / payment-methods.
+For automation reads, `?user=0x…` must be the wallet address linked to your account.
 
 ### 6. Automation writes (P2P)
 
@@ -442,7 +462,6 @@ const response = await fetch('https://api.achylo.com/api/payment-links', {
   },
   body: JSON.stringify({
     amount: '10000000',
-    receiver: '0x992b874a816E6A6D4Ebcb1Eb6977962F061df51f',
     description: 'Order #1234',
     expiresInMinutes: 1440,
     webhookUrl: 'https://yoursite.com/webhooks/achylo',

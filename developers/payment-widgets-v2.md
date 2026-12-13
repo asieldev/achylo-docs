@@ -29,7 +29,7 @@ V2 uses a **server-driven** approach for maximum security:
 
 - **SDK only accepts `widget-id`** — no payment configuration exposed in frontend
 - **Product and values loaded from backend** — impossible to manipulate on client
-- **Wallet address as receiver** — payments go to your Achylo wallet address
+- **Your account wallet as receiver** — payments go to the wallet address linked to your Achylo account
 
 ---
 
@@ -127,7 +127,7 @@ const response = await fetch('https://api.achylo.com/api/v1/widgets', {
     resourceType: 'product',
     resourceId: 'prod_abc12345',                              // Product ID
     originWhitelist: ['https://yourstore.com', 'https://www.yourstore.com'],
-    payoutAddress: '0x...WALLET_ADDRESS',              // Optional - uses your wallet address automatically
+    payoutAddress: '0x...YOUR_WALLET_ADDRESS',     // Required — must match your account wallet
     webhookUrl: 'https://yourserver.com/webhooks/achylo',     // Optional
     webhookSecret: 'whsec_your64hexcharsecret'                // Optional — required if webhookUrl is set
   })
@@ -144,7 +144,7 @@ console.log('Widget ID:', widget.id); // wgt_def67890
 | `resourceType` | Yes | `"product"` or `"payment_link"` |
 | `resourceId` | Yes | Product ID (`prod_...`) or Payment Link ID |
 | `originWhitelist` | — | Optional array of allowed domains. Omit, send `[]`, or leave empty to allow embedding from any domain (public widget). |
-| `payoutAddress` | — | wallet address that receives payments (auto-detected if omitted) |
+| `payoutAddress` | Yes | Your account wallet address. It must match the wallet linked to your account; mismatch → `403 RECEIVER_NOT_OWNED`. |
 | `webhookUrl` | — | HTTPS endpoint to notify on payment confirmation |
 | `webhookSecret` | — | Secret to sign webhook payloads. If `webhookUrl` is set but this is omitted, a secret is auto-generated |
 
@@ -174,7 +174,7 @@ const response = await fetch('https://api.achylo.com/api/v1/widgets/bundle', {
       allowCustomAmount: false
     },
     originWhitelist: ['https://yourstore.com', 'https://www.yourstore.com'],
-    payoutAddress: '0x...WALLET_ADDRESS',              // Required — wallet address that receives payments
+    payoutAddress: '0x...YOUR_WALLET_ADDRESS',     // Required — must match your account wallet
     webhookUrl: 'https://yourserver.com/webhooks/achylo',     // Optional
     webhookSecret: 'whsec_your64hexcharsecret'                // Optional — required if webhookUrl is set
   })
@@ -205,7 +205,7 @@ console.log('Embed code:', widget.embedCode);
 | `productDetails.allowCustomAmount` | — | Allow payer to enter amount (default `false`) |
 | `productDetails.goalAmount` | — | Fundraising goal in USDC — enables donation progress bar |
 | `resourceId` | Required* | Payment Link UUID when `resourceType` is `"payment_link"` |
-| `payoutAddress` | Yes | wallet address that receives payments |
+| `payoutAddress` | Yes | Your account wallet address |
 | `originWhitelist` | — | Optional array of allowed domains. Omit, send `[]`, or leave empty to allow embedding from any domain (public widget). |
 | `webhookUrl` | — | HTTPS endpoint to notify on payment confirmation |
 | `webhookSecret` | — | Secret to sign webhook payloads (max 64 chars) |
@@ -280,7 +280,7 @@ await fetch('https://api.achylo.com/api/v1/widgets/bundle', {
       goalAmount: '80000'        // fundraising goal in USDC → enables the progress bar
     },
     originWhitelist: ['https://yourcause.org'],
-    payoutAddress: '0x...WALLET_ADDRESS'
+    payoutAddress: '0x...YOUR_WALLET_ADDRESS'
   })
 });
 ```
@@ -394,7 +394,15 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 ### Wallet address receiver
 
 - **Payments go to your Achylo wallet address**
-- **Wallet address configured automatically** during widget creation
+- **Payout address is validated** against your account wallet at creation and again at checkout. Old widgets with a different payout are blocked.
+
+### Payout errors
+
+| HTTP | Code | Cause |
+|---|---|---|
+| 409 | `WALLET_NOT_BOUND` | Sign in again so Achylo can verify the account wallet |
+| 403 | `RECEIVER_NOT_OWNED` | `payoutAddress` differs from your account wallet |
+| 403 | `RECEIVER_NOT_OWNED` | Checkout widget payout no longer matches the binding |
 
 ### Origin Whitelist
 
@@ -556,7 +564,7 @@ X-API-Key: YOUR_API_KEY
   "resourceType": "product",
   "resourceId": "prod_abc12345",
   "originWhitelist": ["https://yourstore.com"],
-  "payoutAddress": "0x...WALLET_ADDRESS",
+  "payoutAddress": "0x...YOUR_WALLET_ADDRESS",
   "webhookUrl": "https://yourserver.com/webhooks/achylo",
   "webhookSecret": "whsec_your64hexcharsecret"
 }
@@ -579,7 +587,7 @@ X-API-Key: YOUR_API_KEY
     "allowCustomAmount": false
   },
   "originWhitelist": ["https://yourstore.com"],
-  "payoutAddress": "0x...WALLET_ADDRESS",
+  "payoutAddress": "0x...YOUR_WALLET_ADDRESS",
   "webhookUrl": "https://yourserver.com/webhooks/achylo",
   "webhookSecret": "whsec_your64hexcharsecret"
 }
