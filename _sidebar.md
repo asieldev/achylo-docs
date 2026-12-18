@@ -19,7 +19,7 @@
 
 * Developers
   * [Quickstart](developers/quickstart.md)
-  * [API Keys](developers/api-keys.md)
+  * [API Keys (Secret)](developers/api-keys.md)
   * [Achylo MCP (Agentic Payments)](developers/mcp.md)
   * [Payment Links](developers/payment-links.md)
   * [Payment Widgets](developers/payment-widgets-v2.md)

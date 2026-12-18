@@ -1,6 +1,21 @@
-# API Keys
+# API Keys (Secret) — nunca en un navegador
 
 API Keys let your servers call the Achylo API without a wallet signature on every request. They are the recommended auth method for programmatic integrations. All API keys and agent integrations require an **active on-chain Gold membership**.
+
+
+> ⚠️ La API key de Achylo es una **secret key**.
+> No es un identificador público: otorga acceso a endpoints que
+> crean/envían escrow y payment links en tu cuenta.
+> Uso permitido: **backend, CI, scripts de servidor, secret manager**.
+> Uso prohibido: navegadores, apps móviles, código de cliente,
+> código público, query strings.
+
+## Dónde puede ir cada credencial
+
+| Credencial | Tipo | ¿Puede ir en el frontend? |
+|---|---|---|
+| `achylo_<64 hex>` | Secret (scopes de dinero) | ❌ Solo backend |
+| `webhookSecret` | Secret (firma de webhooks) | ❌ Solo backend |
 
 ## Base URL
 
@@ -100,6 +115,10 @@ Amounts on Payment Links / P2P may also hit agent policy (`maxAmountUsdc` / `dai
 | `automation:operations` | Poll async operations |
 | `p2p:create` / `accept` / `confirm` / `cancel` / `dispute` / `update` | P2P order writes |
 | `p2p:release` / `p2p:reclaim` | Escrow release / reclaim |
+
+> **Scopes sensibles (equivalentes a firmar con tu cuenta):**
+> `p2p:release`, `p2p:reclaim`, `p2p:confirm`, `payment_links:write`.
+> Asigna el mínimo necesario y rota/revoca ante cualquier sospecha.
 
 List scopes from the API:
 
@@ -535,9 +554,13 @@ Full guide: [Achylo MCP (Agentic Payments)](/developers/mcp)
 - **Never** commit API keys to source code or version control
 - Store keys in environment variables or a secrets manager
 - Use separate keys per environment (`Development`, `Staging`, `Production`)
+- **La key no expira:** revócala de inmediato si se filtra o sospechas que se usó
+- **No hay "API key pública":** cualquier integración de cara al usuario
+  (widget, payment link) usa el payment link ID, no la key
 - Rotate keys periodically and immediately if compromised
 - Revoke unused keys
 - If a key was used for automation, also **Revoke all** bot permissions in the dashboard
+- Revocar la key no revoca automáticamente los permisos del bot: revoca también sus permisos/Forwarder en el dashboard
 
 ---
 

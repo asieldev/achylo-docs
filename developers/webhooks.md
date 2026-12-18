@@ -2,6 +2,8 @@
 
 Webhooks let Achylo notify your server in real time when a payment is confirmed on-chain. Instead of polling the API, your endpoint receives a `POST` request the moment the transaction is verified.
 
+> ⚠️ `webhookSecret` es una secret: guárdala solo en el servidor. Verifica siempre `x-achylo-signature` con HMAC-SHA256 antes de procesar el evento.
+
 ## Base URL (Achylo API)
 
 ```
