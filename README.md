@@ -33,7 +33,7 @@ Achylo is a Web3 platform with these core superpowers:
 * **API Base URL (production):** `https://api.achylo.com`
 * **Programmatic collections:** Create USDC payment links on Base and share them with your customers.
 * **No customer wallet required:** The payer only needs a Base-compatible wallet.
-* **Flexible authentication:** Use your session JWT or an API Key to create links from your backend. Full API Key endpoint map + curls: [API Keys](/developers/api-keys).
+* **Flexible authentication:** Use your wallet session in the Achylo app or an API Key for backend integrations. Full API Key endpoint map + curls: [API Keys](/developers/api-keys).
 * **Verified receiver:** Payment links always pay the wallet address linked to your account; no arbitrary `receiver` is accepted. See [Account & Payment Security](/security/account-security).
 * **Configurable expiration:** Set `expiresInMinutes` (`15`, `60`, `360`, `720`, `1440`; default 15).
 * **Custom reference:** Include your own order ID in `description` for reconciliation.
@@ -61,7 +61,7 @@ Full documentation: [Payment Links](/developers/payment-links)
 
 ```html
 <!-- Quick example: Widget -->
-<script async src="https://www.achylo.com/widget.js?v=2.0.1"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
 
 <achylo-button widget-id="wgt_YOUR_WIDGET_ID"></achylo-button>
 ```

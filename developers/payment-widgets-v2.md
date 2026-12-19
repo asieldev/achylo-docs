@@ -223,7 +223,7 @@ console.log('Embed code:', widget.embedCode);
     "webhookUrl": null,
     "active": true,
     "createdAt": "2025-06-19T00:00:00.000Z",
-    "embedCode": "<script async src=\"https://achylo.com/widget.js?v=1.7\"></script>\n<achylo-button widget-id=\"wgt_def67890\"></achylo-button>"
+    "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.2\"></script>\n<achylo-button widget-id=\"wgt_def67890\"></achylo-button>"
   },
   "product": {
     "id": "prod_abc12345",
@@ -326,7 +326,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 
 ```html
 <!-- Achylo Widget -->
-<script async src="https://achylo.com/widget.js?v=1.7"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
 
 <achylo-button widget-id="wgt_def67890"></achylo-button>
 ```
@@ -339,7 +339,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 4. Paste the code:
 
 ```html
-<script async src="https://achylo.com/widget.js?v=1.7"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
 <achylo-button widget-id="wgt_def634956"></achylo-button>
 ```
 
@@ -374,12 +374,12 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 ## V2 Payment Flow
 
 1. **Customer clicks button**
-2. **SDK loads configuration from backend** using `widget-id`
-3. **If product with variable amount**: shows popup to enter amount
-4. **Backend creates Payment Link** associated with the product
-5. **Payment modal opens** with correct data
-6. **Payment goes to merchant's wallet address**
-7. **Success event** is fired on frontend
+2. **SDK opens Achylo's hosted checkout** for the `widget-id`
+3. **Hosted checkout loads the public widget configuration**; for variable-amount products it asks for the amount
+4. **Achylo creates or opens the Payment Link** associated with the product
+5. **Payment page opens** with the correct data
+6. **Payment goes to the merchant's wallet address**
+7. **Success event** is fired on the frontend
 
 ---
 
@@ -426,7 +426,7 @@ Widget uses a **15-minute checkout window** for auto-generated links. The countd
 
 | Widget type | When the link is created | Duration |
 |-------------|--------------------------|----------|
-| **Product widget** | On customer click — checkout generates a new link | **15 minutes** (fixed) |
+| **Product widget** | After the customer confirms in Achylo's hosted checkout | **15 minutes** (fixed) |
 | **Payment Link widget** | When you created the linked payment link (before embedding) | Whatever you set in `expiresInMinutes` (min **15m**, max **24h**) |
 
 ### What happens if the link expires?
@@ -599,13 +599,13 @@ X-API-Key: YOUR_API_KEY
 
 ### Public Widget SDK (no auth)
 
-Called automatically by `widget.js`.
+The SDK opens `https://www.achylo.com/widget-checkout/:widgetId`. That hosted checkout resolves the public widget configuration and then creates or opens the payment link.
 
 ```http
 GET https://api.achylo.com/api/payment-links/widget-v2/:widgetId
 ```
 
-Resolves widget configuration (product name, amount, donation progress, etc.).
+Resolves public widget configuration (product name, amount, donation progress, etc.).
 
 ```http
 POST https://api.achylo.com/api/payment-links/widget-v2/:widgetId/checkout
@@ -614,7 +614,7 @@ Content-Type: application/json
 { "amount": "15.00" }
 ```
 
-Creates a checkout session and returns `{ "checkoutUrl": "https://achylo.com/pay/..." }`. For fixed-amount products, send an empty body `{}`.
+Used by the hosted checkout after its verification step. For fixed-amount products, send an empty body `{}`. The hosted checkout receives the final checkout URL and opens the payment page.
 
 ### List Widgets
 
@@ -628,7 +628,7 @@ X-API-Key: YOUR_API_KEY
 ## Troubleshooting V2
 
 ### Widget doesn't appear
-- Check `widget.js?v=1.7` loaded in console
+- Check `widget.js?v=2.0.2` loaded in console
 - Confirm correct `widget-id` (`wgt_...`)
 - Product exists and is active
 

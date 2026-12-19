@@ -26,7 +26,7 @@ Achylo offers **3 ways** to generate payment links, depending on your technical 
 Ideal for merchants who don't want to integrate APIs. Embed a payment button on your website without backend code.
 
 - **Authentication**: No API Key required
-- **How it works** (`widget.js`): `GET /api/payment-links/widget-v2/:widgetId` (resolve config) and `POST /api/payment-links/widget-v2/:widgetId/checkout` (checkout)
+- **How it works** (`widget.js`): loads the public widget configuration and opens Achylo's hosted checkout at `/widget-checkout/:widgetId`. The hosted checkout creates or opens the payment link.
 - **Usage**: Create the widget from the dashboard, copy the embed code, paste it on your site
 
 **Step-by-step setup from the Dashboard (V2 recommended):**
@@ -65,7 +65,7 @@ https://achylo.com/pay/f7c3a8e1-2b4d-4f9a-8c1e-9d7f2a5b3c6e
 Ideal for backend integrations, payment automation, and custom systems.
 
 - **Endpoint**: `POST https://api.achylo.com/api/payment-links`
-- **Authentication**: JWT (wallet session) or API Key
+- **Authentication**: Wallet session (browser) or API Key
 - **Configuration**: Full control over parameters (webhooks, custom expiration, etc.)
 - **Usage**: Integrate with your backend, e-commerce, CRM, or billing system
 
@@ -188,8 +188,9 @@ pending
   → FundsReclaimed before submit  → pending
 ```
 
-`POST /api/payment-links/:id/execute-escrow` only registers the deterministic
-orderId and returns `202`; it does not confirm the payment.
+`POST /api/payment-links/:id/execute-escrow` returns the deterministic
+`orderId` and `202`; it does not mutate the link or confirm the payment. The
+on-chain events above remain the source of truth.
 
 ## Expiration
 
@@ -545,9 +546,9 @@ echo 'Status: ' . $result['status'] . PHP_EOL; // → cancelled
 | `400` | `amount must be a valid integer string` | Non-integer amount |
 | `400` | `Minimum amount is 1 USDC` | Amount below 1000000 |
 | `400` | `Invalid receiver address` | Malformed `receiver` (only if provided) |
-| `400` | `Invalid webhookUrl` | URL failed SSRF validation |
+| `400` | `Invalid webhookUrl` | URL is not allowed |
 | `400` | `webhookSecret must be a hex string between 32 and 64 characters` | Invalid secret format |
-| `401` | `Unauthorized` | Missing or invalid API Key / JWT |
+| `401` | `Unauthorized` | Missing or invalid API Key / wallet session / OAuth |
 | `403` | `RECEIVER_NOT_OWNED` | Body receiver differs from your account wallet |
 | `403` | `WALLET_MISMATCH` | API Key belongs to a different wallet |
 | `403` | `Forbidden — only the creator can cancel this link` | Trying to cancel someone else's link |

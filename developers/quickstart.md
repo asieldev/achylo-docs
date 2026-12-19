@@ -123,10 +123,11 @@ Always **verify the signature** before processing the event. See [Webhooks →](
 
 ## Authentication methods
 
-| Method | Header | Use case |
-|--------|--------|----------|
+| Method | How it is sent | Use case |
+|--------|----------------|----------|
 | API Key | `X-API-Key: achylo_...` | Server-to-server, automation |
-| JWT | `Authorization: Bearer <token>` | Frontend (wallet signature) |
+| Wallet session | Handled by the Achylo web app | Browser use |
+| OAuth access token | `Authorization: Bearer <token>` | MCP / authorized agents |
 
 For programmatic integrations, always use **API Keys**.
 

@@ -79,7 +79,7 @@ is no legacy fallback.
 
 ## What an API Key can access
 
-With **only** `X-API-Key` (no JWT), your backend can call the endpoints below. Wallet-session routes (manage keys, create agents, receipts, push, Graph proxy, etc.) stay **JWT-only** and are omitted here.
+With **only** `X-API-Key` (no wallet session), your backend can call the endpoints below. Browser wallet-session routes (manage keys, create agents, receipts, push, Graph proxy, etc.) are omitted here.
 
 ### Auth rules
 
@@ -189,7 +189,7 @@ Full agent + Forwarder setup: [Achylo MCP](/developers/mcp).
 | `POST` | `/api/v1/automation/escrows/:id/release` | `p2p:release` |
 | `POST` | `/api/v1/automation/escrows/:id/reclaim` | `p2p:reclaim` |
 
-Writes **require** API Key or OAuth (JWT alone is rejected), `Idempotency-Key`, and on-chain Forwarder grants. See [MCP → Automation REST](/developers/mcp#automation-rest-same-scopes-forwarder).
+Writes **require** API Key or OAuth (a wallet session alone is rejected), `Idempotency-Key`, and on-chain Forwarder grants. See [MCP → Automation REST](/developers/mcp#automation-rest-same-scopes-forwarder).
 
 ### MCP
 

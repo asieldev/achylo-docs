@@ -10,7 +10,7 @@ Complete guide to test the Achylo Pay API using **Postman**. Covers the **V2** w
 - An Achylo account at [achylo.com](https://achylo.com)
 - An **API Key** (created from your User Profile → API Keys)
 
-> **Important**: API Key creation requires JWT authentication (login via wallet). Once created, you can use the API Key for all subsequent requests.
+> **Important**: API Key creation requires a wallet session (login via wallet). Once created, you can use the API Key for all subsequent requests.
 
 ---
 
@@ -233,7 +233,7 @@ POST {{base_url}}/api/v1/widgets
   "webhookUrl": "https://yourserver.com/webhooks/achylo",
   "active": true,
   "createdAt": "2025-06-19T00:00:00.000Z",
-  "embedCode": "<script async src=\"https://achylo.com/widget.js?v=1.7\"></script>\n<achylo-button widget-id=\"wgt_i9j0k1l2\"></achylo-button>"
+  "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.2\"></script>\n<achylo-button widget-id=\"wgt_i9j0k1l2\"></achylo-button>"
 }
 ```
 
@@ -307,7 +307,7 @@ POST {{base_url}}/api/v1/widgets/bundle
     "webhookUrl": "https://yourserver.com/webhooks/achylo",
     "active": true,
     "createdAt": "2025-06-19T00:00:00.000Z",
-    "embedCode": "<script async src=\"https://achylo.com/widget.js?v=1.7\"></script>\n<achylo-button widget-id=\"wgt_i9j0k1l2\"></achylo-button>"
+    "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.2\"></script>\n<achylo-button widget-id=\"wgt_i9j0k1l2\"></achylo-button>"
   },
   "product": {
     "id": "prod_e5f6g7h8",
@@ -505,7 +505,7 @@ DELETE {{base_url}}/api/v1/products/prod_e5f6g7h8
 Paste this on your website:
 
 ```html
-<script async src="https://achylo.com/widget.js?v=1.7"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
 
 <achylo-button widget-id="wgt_i9j0k1l2"></achylo-button>
 ```
@@ -520,21 +520,21 @@ Base: `https://api.achylo.com` (use as Postman `{{base_url}}`)
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `POST` | `/api/v1/products` | API Key or JWT | Create product |
-| `GET` | `/api/v1/products` | API Key or JWT | List products |
-| `GET` | `/api/v1/products/:id` | API Key or JWT | Get product |
-| `PUT` | `/api/v1/products/:id` | API Key or JWT | Update product |
-| `DELETE` | `/api/v1/products/:id` | API Key or JWT | Archive product |
+| `POST` | `/api/v1/products` | API Key or wallet session | Create product |
+| `GET` | `/api/v1/products` | API Key or wallet session | List products |
+| `GET` | `/api/v1/products/:id` | API Key or wallet session | Get product |
+| `PUT` | `/api/v1/products/:id` | API Key or wallet session | Update product |
+| `DELETE` | `/api/v1/products/:id` | API Key or wallet session | Archive product |
 
 ### V2 Widget Endpoints
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `POST` | `/api/v1/widgets` | API Key or JWT | Create widget |
-| `GET` | `/api/v1/widgets` | API Key or JWT | List widgets |
-| `GET` | `/api/v1/widgets/:id` | API Key or JWT | Get widget |
-| `PUT` | `/api/v1/widgets/:id` | API Key or JWT | Update widget |
-| `DELETE` | `/api/v1/widgets/:id` | API Key or JWT | Delete widget |
+| `POST` | `/api/v1/widgets` | API Key or wallet session | Create widget |
+| `GET` | `/api/v1/widgets` | API Key or wallet session | List widgets |
+| `GET` | `/api/v1/widgets/:id` | API Key or wallet session | Get widget |
+| `PUT` | `/api/v1/widgets/:id` | API Key or wallet session | Update widget |
+| `DELETE` | `/api/v1/widgets/:id` | API Key or wallet session | Delete widget |
 | `GET` | `/api/payment-links/widget-v2/:widgetId` | Public | Resolve widget config |
 | `POST` | `/api/payment-links/widget-v2/:widgetId/checkout` | Public | Create checkout |
 

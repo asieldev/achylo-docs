@@ -634,7 +634,7 @@ Flow:
 
 1. **DCR** — `POST /oauth/register` with `redirect_uris` → `client_id` (public client). DCR stays enabled by default for OAuth-capable MCP hosts; redirect URIs must be HTTPS or loopback HTTP (`localhost`/`127.0.0.1`).
 2. **Authorize** — `GET /oauth/authorize?…&code_challenge=…&code_challenge_method=S256` → Achylo **`/oauth/consent`**
-3. **Consent** — sign in (wallet JWT), pick an **API Agent**, approve overlapping scopes → `code`
+3. **Consent** — sign in (wallet session), pick an **API Agent**, approve overlapping scopes → `code`
 4. **Token** — `POST /oauth/token` → short-lived AT (~15m) + refresh token
 5. **MCP** — `Authorization: Bearer <access_token>`
 
@@ -667,7 +667,7 @@ If the host never opens a browser, it may not support remote OAuth yet — use P
 
 #### Path B — Manual curl (PKCE end-to-end)
 
-Use this to verify the AS without an IDE. Needs a local redirect catcher and a wallet session JWT for the consent `POST` (or complete consent in the browser UI).
+Use this to verify the AS without an IDE. Needs a local redirect catcher and a wallet session for the consent `POST` (or complete consent in the browser UI).
 
 ```bash
 export BASE='https://api.achylo.com'
