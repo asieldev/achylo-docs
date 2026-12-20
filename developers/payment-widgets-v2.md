@@ -223,7 +223,7 @@ console.log('Embed code:', widget.embedCode);
     "webhookUrl": null,
     "active": true,
     "createdAt": "2025-06-19T00:00:00.000Z",
-    "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.2\"></script>\n<achylo-button widget-id=\"wgt_def67890\"></achylo-button>"
+    "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.3\"></script>\n<achylo-button widget-id=\"wgt_def67890\"></achylo-button>"
   },
   "product": {
     "id": "prod_abc12345",
@@ -326,7 +326,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 
 ```html
 <!-- Achylo Widget -->
-<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.3"></script>
 
 <achylo-button widget-id="wgt_def67890"></achylo-button>
 ```
@@ -339,7 +339,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 4. Paste the code:
 
 ```html
-<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.3"></script>
 <achylo-button widget-id="wgt_def634956"></achylo-button>
 ```
 
@@ -601,6 +601,8 @@ X-API-Key: YOUR_API_KEY
 
 The SDK opens `https://www.achylo.com/widget-checkout/:widgetId`. That hosted checkout resolves the public widget configuration and then creates or opens the payment link.
 
+The SDK receives a short-lived, widget-bound embed token from the public configuration endpoint. The hosted checkout uses it to preserve the configured origin whitelist. A direct hosted-checkout URL without that token is rejected when the widget has a whitelist.
+
 ```http
 GET https://api.achylo.com/api/payment-links/widget-v2/:widgetId
 ```
@@ -628,7 +630,7 @@ X-API-Key: YOUR_API_KEY
 ## Troubleshooting V2
 
 ### Widget doesn't appear
-- Check `widget.js?v=2.0.2` loaded in console
+- Check `widget.js?v=2.0.3` loaded in console
 - Confirm correct `widget-id` (`wgt_...`)
 - Product exists and is active
 

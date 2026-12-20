@@ -144,24 +144,24 @@ Full agent + Forwarder setup: [Achylo MCP](/developers/mcp).
 
 ### Products (Widgets)
 
-| Method | Path | Notes |
-|--------|------|-------|
-| `POST` | `/api/v1/products` | Create |
-| `GET` | `/api/v1/products` | List |
-| `GET` | `/api/v1/products/:id` | Get |
-| `PUT` | `/api/v1/products/:id` | Update |
-| `DELETE` | `/api/v1/products/:id` | Soft-delete |
+| Method | Path | Scope (if key bound) |
+|--------|------|----------------------|
+| `POST` | `/api/v1/products` | `payment_links:write` |
+| `GET` | `/api/v1/products` | `payment_links:read` |
+| `GET` | `/api/v1/products/:id` | `payment_links:read` |
+| `PUT` | `/api/v1/products/:id` | `payment_links:write` |
+| `DELETE` | `/api/v1/products/:id` | `payment_links:write` |
 
 ### Widgets
 
-| Method | Path | Notes |
-|--------|------|-------|
-| `POST` | `/api/v1/widgets/bundle` | Product + widget in one call |
-| `POST` | `/api/v1/widgets` | Create widget |
-| `GET` | `/api/v1/widgets` | List |
-| `GET` | `/api/v1/widgets/:id` | Get |
-| `PUT` | `/api/v1/widgets/:id` | Update |
-| `DELETE` | `/api/v1/widgets/:id` | Delete |
+| Method | Path | Scope (if key bound) |
+|--------|------|----------------------|
+| `POST` | `/api/v1/widgets/bundle` | `payment_links:write` |
+| `POST` | `/api/v1/widgets` | `payment_links:write` |
+| `GET` | `/api/v1/widgets` | `payment_links:read` |
+| `GET` | `/api/v1/widgets/:id` | `payment_links:read` |
+| `PUT` | `/api/v1/widgets/:id` | `payment_links:write` |
+| `DELETE` | `/api/v1/widgets/:id` | `payment_links:write` |
 
 ### Market / wallet reads
 
@@ -202,7 +202,7 @@ Writes **require** API Key or OAuth (a wallet session alone is rejected), `Idemp
 | Method | Path | Notes |
 |--------|------|-------|
 | `GET` | `/api/v1/agents/scopes` | Scope catalog |
-| `GET` | `/api/payment-invoices/merchant/:merchantAddress` | List invoices for that merchant (must be the key owner) |
+| `GET` | `/api/payment-invoices/merchant/:merchantAddress` | `payment_links:read`; list invoices for that merchant (must be the key owner) |
 
 ---
 

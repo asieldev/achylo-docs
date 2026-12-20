@@ -61,7 +61,7 @@ Full documentation: [Payment Links](/developers/payment-links)
 
 ```html
 <!-- Quick example: Widget -->
-<script async src="https://www.achylo.com/widget.js?v=2.0.2"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.3"></script>
 
 <achylo-button widget-id="wgt_YOUR_WIDGET_ID"></achylo-button>
 ```
