@@ -65,7 +65,7 @@ https://achylo.com/pay/f7c3a8e1-2b4d-4f9a-8c1e-9d7f2a5b3c6e
 Ideal for backend integrations, payment automation, and custom systems.
 
 - **Endpoint**: `POST https://api.achylo.com/api/payment-links`
-- **Authentication**: Wallet session (browser) or API Key
+- **Authentication**: Wallet session (browser), API Key, or OAuth with `payment_links:write`
 - **Configuration**: Full control over parameters (webhooks, custom expiration, etc.)
 - **Usage**: Integrate with your backend, e-commerce, CRM, or billing system
 
