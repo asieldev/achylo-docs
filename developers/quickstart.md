@@ -97,6 +97,7 @@ When the payment is confirmed on-chain, Achylo sends a `POST` to your `webhookUr
     "chain_id": 8453,
     "block_number": 45573241,
     "paid_at": "2026-05-06T23:04:21.855Z",
+    "late_payment": false,
     "description": "Order #1234"
   }
 }

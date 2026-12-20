@@ -146,9 +146,12 @@ This endpoint is **public** — no authentication required. It is used by the ho
   "status": "pending",
   "chainId": 8453,
   "createdAt": "2026-05-06T00:00:00.000Z",
-  "expiresAt": "2026-05-07T00:00:00.000Z"
+  "expiresAt": "2026-05-07T00:00:00.000Z",
+  "latePayment": false
 }
 ```
+
+`latePayment` is `true` when the link was expired before an on-chain payment was reconciled.
 
 **Status values:**
 
@@ -158,7 +161,7 @@ This endpoint is **public** — no authentication required. It is used by the ho
 | `escrow_funded` | Escrow funded and `PaymentSubmitted` seen; link is closed for new payments |
 | `paid` | Direct payment confirmed (`PaymentReceived`) or escrow `FundsReleased` |
 | `reclaimed` | Escrow reclaimed by the seller |
-| `expired` | Link expired before payment |
+| `expired` | Link expired before payment; may still transition to `paid` if an on-chain settlement is reconciled late |
 | `cancelled` | Cancelled by the creator |
 
 ---
@@ -194,7 +197,7 @@ on-chain events above remain the source of truth.
 
 ## Expiration
 
-Every payment link has an `expiresAt` timestamp. After that moment, pending links can no longer be paid.
+Every payment link has an `expiresAt` timestamp. After that moment, the hosted checkout can no longer start a new payment and the link is marked `expired`. A direct wallet transfer cannot be rejected on-chain: if funds already reached the payment address, the settlement worker still reconciles them. A payment that settles after expiry is recorded as `paid` with `metadata.late_payment = true`. The default late-settlement window is 24 hours after expiry (`LATE_SETTLEMENT_WINDOW_MINUTES`).
 
 ### Allowed values (`expiresInMinutes`)
 
@@ -225,6 +228,7 @@ When a link expires:
 - Status changes from `pending` → `expired`
 - The hosted checkout page returns `410 Payment link has expired`
 - A background job runs every **15 minutes** to mark overdue pending links
+- The settlement worker still reconciles funded payment addresses for the late-settlement window; such payments are recorded as `paid` with `latePayment: true`
 
 See also: [Payment Widgets →](/developers/payment-widgets-v2#payment-link-expiration)
 

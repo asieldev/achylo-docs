@@ -433,6 +433,8 @@ Widget uses a **15-minute checkout window** for auto-generated links. The countd
 
 If the customer does not pay before the link expires, they can click the button again to generate a fresh link. For Payment Link widgets, create a new link (or choose a longer `expiresInMinutes`) if you need more time.
 
+Expiry blocks new checkout attempts. It does not discard funds already sent to the payment address: the settlement worker reconciles funded addresses for a late-settlement window (default 24 hours) and records the payment as `paid` with `latePayment: true`.
+
 When creating payment links via API or dashboard, `expiresInMinutes` must be one of: `15`, `60`, `360`, `720`, `1440` (default: **15**).
 
 ---

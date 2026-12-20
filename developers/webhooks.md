@@ -104,10 +104,13 @@ Omit `webhookSecret` in the request. Achylo generates one and returns it once. Y
     "chain_id": 8453,
     "block_number": 45573241,
     "paid_at": "2026-05-06T23:04:21.855Z",
+    "late_payment": false,
     "description": "Order #1234"
   }
 }
 ```
+
+`late_payment` is `true` when the link had already expired and the on-chain payment was reconciled by the settlement worker. The payment still goes to the merchant; use this flag for late-payment handling.
 
 ---
 
