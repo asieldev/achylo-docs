@@ -4,9 +4,13 @@ Add a **"Pay with Crypto"** button to any website with the new server-driven arc
 
 > ⚠️ **Client-side events are not payment proof.** `achylo:payment-success` is a UI notification and can be influenced by the browser. Never mark an order as paid or deliver goods solely from this event.
 >
+> **No-backend embeds are only suitable for low-risk donation/UI feedback.** Any sale, digital delivery, license, credit, subscription, invoice, or other fulfillment requires server-side verification (webhook or API check).
+>
 > Verify server-side before fulfilment using the signed webhook (`X-Achylo-Signature`) or `GET /api/payment-links/:id` and confirm the payment is in a paid/final state.
 >
 > The legacy `achylo.js` SDK is retired. Use `widget.js?v=2.0.4` (or newer); old `achylo.js` embeds are not supported.
+
+> See [Backend vs. no-backend integrations](#backend-vs-no-backend-integrations) before choosing a no-backend embed.
 
 > **Cache note:** the legacy `achylo.js` file was served with a 4-hour cache (`max-age=14400`). It is being removed from the CDN; old embeds must be deleted after the cache is purged. `widget.js` is versioned by query string (`?v=2.0.4`), so update the embed version after security patches.
 
@@ -405,6 +409,23 @@ Before fulfilling an order or delivering digital goods, verify **server-side**:
 - `GET /api/payment-links/:id` and confirm the payment is in a paid/final state for the flow.
 
 Do not use the frontend event alone as proof of payment.
+
+### Backend vs. no-backend integrations
+
+A backend is **mandatory whenever the event is used to grant value or fulfil an order**. The browser event can be forged by the customer and is not an authoritative payment record.
+
+| Scenario | Backend required? | Recommended approach |
+|---|---|---|
+| Donation button, tip jar, thank-you message, donation progress UI | Not strictly — best-effort only | Use the event for UI; do not use it as a receipt or accounting record |
+| Donation receipts, tax records, donor CRM, leaderboard with value | Yes | Signed webhook or server-side API check |
+| Physical goods, digital downloads, licenses, credits, subscriptions, invoices, any order fulfilment | **Yes — mandatory** | Signed webhook or server-side API check before fulfilment |
+| High-value payments or delivery of paid content/credentials | **Yes — mandatory** | Signed webhook, idempotency, and server-side order binding |
+
+**Why no-backend is not secure for sales:** any visitor can run JavaScript in their browser and dispatch a synthetic `achylo:payment-success` event. The widget cannot stop merchant code from listening to that event. Without a server there is also no reliable order binding, replay protection, or authoritative payment record.
+
+If you do not want to run a dedicated server, a **Cloudflare Worker**, Lambda function, or similar serverless endpoint is sufficient to receive and verify the signed webhook. You can keep the storefront static while the serverless function performs the payment verification.
+
+**Rule of thumb:** no backend → donations/UI feedback only. Sales and any fulfilment → backend or serverless verification.
 
 ### Server-Driven Configuration
 

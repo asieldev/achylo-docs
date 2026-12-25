@@ -68,6 +68,8 @@ Full documentation: [Payment Links](/developers/payment-links)
 
 
 > ⚠️ `achylo:payment-success` is a client-side notification, not payment proof. Verify payments server-side via the signed webhook (`X-Achylo-Signature`) or `GET /api/payment-links/:id` before fulfilling an order. The legacy `achylo.js` SDK is retired.
+>
+> No-backend embeds are suitable only for low-risk donation/UI feedback. Sales, digital goods and any fulfilment require server-side verification.
 
 Full documentation: [Payment Widgets](/developers/payment-widgets-v2)
 
