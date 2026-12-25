@@ -61,10 +61,13 @@ Full documentation: [Payment Links](/developers/payment-links)
 
 ```html
 <!-- Quick example: Widget -->
-<script async src="https://www.achylo.com/widget.js?v=2.0.3"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.4"></script>
 
 <achylo-button widget-id="wgt_YOUR_WIDGET_ID"></achylo-button>
 ```
+
+
+> ⚠️ `achylo:payment-success` is a client-side notification, not payment proof. Verify payments server-side via the signed webhook (`X-Achylo-Signature`) or `GET /api/payment-links/:id` before fulfilling an order. The legacy `achylo.js` SDK is retired.
 
 Full documentation: [Payment Widgets](/developers/payment-widgets-v2)
 

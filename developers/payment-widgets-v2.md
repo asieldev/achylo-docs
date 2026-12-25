@@ -2,6 +2,15 @@
 
 Add a **"Pay with Crypto"** button to any website with the new server-driven architecture. More secure, flexible, and fully server-driven.
 
+> ⚠️ **Client-side events are not payment proof.** `achylo:payment-success` is a UI notification and can be influenced by the browser. Never mark an order as paid or deliver goods solely from this event.
+>
+> Verify server-side before fulfilment using the signed webhook (`X-Achylo-Signature`) or `GET /api/payment-links/:id` and confirm the payment is in a paid/final state.
+>
+> The legacy `achylo.js` SDK is retired. Use `widget.js?v=2.0.4` (or newer); old `achylo.js` embeds are not supported.
+
+> **Cache note:** the legacy `achylo.js` file was served with a 4-hour cache (`max-age=14400`). It is being removed from the CDN; old embeds must be deleted after the cache is purged. `widget.js` is versioned by query string (`?v=2.0.4`), so update the embed version after security patches.
+
+
 ## Base URL (API)
 
 ```
@@ -223,7 +232,7 @@ console.log('Embed code:', widget.embedCode);
     "webhookUrl": null,
     "active": true,
     "createdAt": "2025-06-19T00:00:00.000Z",
-    "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.3\"></script>\n<achylo-button widget-id=\"wgt_def67890\"></achylo-button>"
+    "embedCode": "<script async src=\"https://www.achylo.com/widget.js?v=2.0.4\"></script>\n<achylo-button widget-id=\"wgt_def67890\"></achylo-button>"
   },
   "product": {
     "id": "prod_abc12345",
@@ -326,7 +335,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 
 ```html
 <!-- Achylo Widget -->
-<script async src="https://www.achylo.com/widget.js?v=2.0.3"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.4"></script>
 
 <achylo-button widget-id="wgt_def67890"></achylo-button>
 ```
@@ -339,7 +348,7 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 4. Paste the code:
 
 ```html
-<script async src="https://www.achylo.com/widget.js?v=2.0.3"></script>
+<script async src="https://www.achylo.com/widget.js?v=2.0.4"></script>
 <achylo-button widget-id="wgt_def634956"></achylo-button>
 ```
 
@@ -384,6 +393,18 @@ The SDK reads these to render the bar (`progressPercent`), the amounts (`raisedA
 ---
 
 ## Advanced Security
+
+
+### Client events are not payment proof
+
+`achylo:payment-success` and `achylo:payment-error` are browser UI events. The SDK verifies both the checkout origin and the exact checkout window/iframe that emitted the message, but the event still runs in the customer's browser and is not a server-side payment confirmation.
+
+Before fulfilling an order or delivering digital goods, verify **server-side**:
+
+- the signed webhook (`X-Achylo-Signature`, see [Webhooks](/developers/webhooks)), or
+- `GET /api/payment-links/:id` and confirm the payment is in a paid/final state for the flow.
+
+Do not use the frontend event alone as proof of payment.
 
 ### Server-Driven Configuration
 
@@ -441,6 +462,9 @@ When creating payment links via API or dashboard, `expiresInMinutes` must be one
 
 
 ## Framework Examples
+
+> The event handlers below are for UI feedback only. Do not fulfil an order solely from `achylo:payment-success`; verify it server-side as described above.
+
 
 ### React
 
@@ -632,7 +656,7 @@ X-API-Key: YOUR_API_KEY
 ## Troubleshooting V2
 
 ### Widget doesn't appear
-- Check `widget.js?v=2.0.3` loaded in console
+- Check `widget.js?v=2.0.4` loaded in console
 - Confirm correct `widget-id` (`wgt_...`)
 - Product exists and is active
 

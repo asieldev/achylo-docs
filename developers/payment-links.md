@@ -129,6 +129,9 @@ If you send `receiver`, it must match your account wallet.
 
 ## Get payment link details
 
+> ⚠️ Client-side success events are not proof of payment. Before fulfilling an order, verify the payment server-side with the signed webhook (`X-Achylo-Signature`) or this endpoint and confirm the expected paid/final status.
+
+
 ```http
 GET https://api.achylo.com/api/payment-links/:id
 ```
